@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Socket Pin Assignment for 14-Pin and 16-Pin Chips</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script>
+<style>
+.pin { position: absolute; width: 26px; height: 22px; background: var(--ink); border-radius: 3px; }
+.role { position: absolute; font-size: 15px; font-weight: 600; transform: translateY(-50%); white-space: nowrap; }
+.role b { display: inline-block; min-width: 22px; }
+.cp { position: absolute; font-size: 13px; font-weight: 700; transform: translate(-50%, -50%); }
+.tag { display: inline-block; padding: 1px 8px; border: 2px solid var(--ink); border-radius: 8px; font-weight: 700; }
+</style></head>
+<body><div id="fig"></div>
+<script>
+FIG.init(1200, 660);
+const fig = document.getElementById("fig");
+const later = []; const add = (cls, st, html = "") => later.push([cls, st, html]);
+const sets = [["14-pin chip (e.g., 74HC00)", 14, 30], ["16-pin chip (e.g., 74HC138)", 16, 620]];
+for (const [title, n, ox] of sets) {
+  FIG.panel({ x: ox, y: 40, w: 550, h: 590, title, chip: n === 14 ? "blue" : "violet" });
+  // socket body (inset) and chip body
+  const sx = ox + 195, sy = 90, sw = 160, rowH = 58;
+  FIG.panel({ x: sx, y: sy, w: sw, h: 8 * rowH + 10, inset: true });
+  const firstRow = n === 14 ? 1 : 0;
+  FIG.node({ id: "c" + n, x: sx + 22, y: sy + 8 + firstRow * rowH, w: sw - 44, h: (8 - firstRow) * rowH - 6, color: n === 14 ? "blue" : "violet", html: "", cls: "flat" });
+  for (let i = 0; i < 8; i++) {
+    const y = sy + 5 + i * rowH + rowH / 2, lp = i + 1, rp = 16 - i;
+    for (const [sp, side] of [[lp, "l"], [rp, "r"]]) {
+      let r;
+      if (sp === 8) r = `<span class="tag" style="background:var(--red)">GND</span>`;
+      else if (n === 14 && (sp === 1 || sp === 16)) r = `<span style="color:var(--muted)">unused</span>`;
+      else if ((n === 14 && sp === 15) || (n === 16 && sp === 16)) r = `<span class="tag" style="background:var(--orange)">VCC${sp}</span>`;
+      else r = "D" + sp;
+      const cp = n === 14 ? (sp === 1 || sp === 16 ? "" : sp - 1) : sp;
+      if (side === "l") {
+        add("pin", { left: sx - 26 + "px", top: y - 11 + "px" });
+        add("role", { left: ox + 20 + "px", top: y + "px", width: "132px", textAlign: "right" }, `${r} <b>${sp}</b>`);
+        add("cp", { left: sx + 40 + "px", top: y + "px" }, cp);
+      } else {
+        add("pin", { left: sx + sw + "px", top: y - 11 + "px" });
+        add("role", { left: sx + sw + 34 + "px", top: y + "px" }, `<b>${sp}</b> ${r}`);
+        add("cp", { left: sx + sw - 40 + "px", top: y + "px" }, cp);
+      }
+    }
+  }
+  add("note", { left: ox + 60 + "px", top: "595px" }, "socket pin and role outside; chip pin inside");
+}
+FIG.render();
+for (const [cls, st, html] of later) { const e = document.createElement("div"); e.className = cls; Object.assign(e.style, st); e.innerHTML = html; fig.appendChild(e); }
+</script></body></html>

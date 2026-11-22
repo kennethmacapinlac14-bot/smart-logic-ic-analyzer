@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Data Collection Loop</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script></head>
+<body><div id="fig"></div>
+<script>
+FIG.init(760, 1010)
+  .node({ id: "s", x: 140, y: 30, w: 480, h: 86, cls: "pill", color: "yellow", t: "Start session", s: "seat chip unit; record part, unit, session, power source" })
+  .node({ id: "a", x: 160, y: 150, w: 440, h: 80, color: "paper", t: "Script picks the next fault case", s: "none, SA0, SA1, or bridge; pin" })
+  .node({ id: "b", x: 160, y: 260, w: 440, h: 80, color: "violet", t: "Rig sets the switch pattern", s: "laptop to Arduino Nano over USB" })
+  .node({ id: "c", x: 160, y: 370, w: 440, h: 60, color: "paper", t: "Wait about 10ms" })
+  .node({ id: "d", x: 160, y: 460, w: 440, h: 80, color: "blue", t: "Analyzer runs the full test", s: "laptop to Pico over USB" })
+  .node({ id: "e", x: 160, y: 570, w: 440, h: 80, color: "mint", t: "Save one CSV row", s: "label and all features" })
+  .node({ id: "f", x: 160, y: 680, w: 440, h: 60, color: "paper", t: "Rig clears all switches" })
+  .diamond({ id: "g", x: 220, y: 770, w: 320, h: 120, t: "All cases and repeats done?" })
+  .node({ id: "h", x: 140, y: 920, w: 480, h: 66, cls: "pill", color: "yellow", t: "Remove chip; next unit or session" })
+  .wire({ from: "s:b", to: "a:t" }).wire({ from: "a:b", to: "b:t" }).wire({ from: "b:b", to: "c:t" })
+  .wire({ from: "c:b", to: "d:t" }).wire({ from: "d:b", to: "e:t" }).wire({ from: "e:b", to: "f:t" }).wire({ from: "f:b", to: "g:t" })
+  .wire({ from: "g:l", to: "a:l", via: [[60, 830], [60, 190]], label: "no", at: [140, 830] })
+  .wire({ from: "g:b", to: "h:t", label: "yes", at: [400, 905], lcls: "left" })
+  .render();
+</script></body></html>

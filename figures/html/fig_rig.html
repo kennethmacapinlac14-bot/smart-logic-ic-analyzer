@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Training Rig Set-up for Data Collection</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script></head>
+<body><div id="fig"></div>
+<script>
+FIG.init(1200, 640)
+  .panel({ x: 250, y: 50, w: 910, h: 330, title: "Training rig · separate test equipment", chip: "orange" })
+  .node({ id: "nano", x: 290, y: 110, w: 190, h: 100, color: "paper", t: "Arduino Nano", s: "rig controller" })
+  .node({ id: "sr", x: 520, y: 110, w: 190, h: 100, color: "paper", t: "74HCT595 ×4", s: "switch control" })
+  .node({ id: "sw", x: 750, y: 110, w: 170, h: 100, color: "violet", t: "4066 ×8", s: "32 switches, 220Ω" })
+  .node({ id: "rzif", x: 960, y: 110, w: 170, h: 100, color: "yellow", t: "Rig ZIF", s: "chip sits here" })
+  .node({ id: "plug", x: 960, y: 260, w: 170, h: 80, color: "paper", t: "DIP-16 plug" })
+  .node({ id: "an", x: 940, y: 480, w: 210, h: 110, color: "blue", t: "Analyzer", s: "its ZIF holds the plug" })
+  .node({ id: "pc", x: 40, y: 260, w: 160, h: 100, color: "mint", t: "Laptop", s: "Python script" })
+  .wire({ from: "nano:r", to: "sr:l" })
+  .wire({ from: "sr:r", to: "sw:l" })
+  .wire({ from: "sw:r", to: "rzif:l", both: true })
+  .wire({ from: "rzif:b", to: "plug:t", both: true, label: "P1–P16", at: [1045, 235] })
+  .wire({ from: "plug:b", to: "an:t:0.5", both: true })
+  .wire({ from: "pc:t", to: "nano:l", both: true, label: "USB: set fault", at: [120, 200] })
+  .wire({ from: "pc:b", to: "an:l", both: true, label: "USB to the analyzer's Pico: run test, return features", at: [520, 535] })
+  .render();
+</script></body></html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Signal Path of One Device-Under-Test Line</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script></head>
+<body><div id="fig"></div>
+<script>
+FIG.init(1200, 430)
+  .node({ id: "pico", x: 40, y: 50, w: 200, h: 100, color: "mint", t: "Pico 2", s: "GP2–GP15" })
+  .node({ id: "txs", x: 320, y: 50, w: 230, h: 100, color: "violet", t: "TXS0108E", s: "A side 3.3V, B side 5V" })
+  .node({ id: "r", x: 630, y: 65, w: 140, h: 70, color: "paper", t: "330Ω" })
+  .node({ id: "zif", x: 930, y: 50, w: 230, h: 100, color: "yellow", t: "ZIF socket pin", s: "P1–P7, P9–P15" })
+  .node({ id: "mux", x: 790, y: 260, w: 230, h: 100, color: "cyan", t: "CD74HC4067", s: "input n − 1" })
+  .node({ id: "div", x: 450, y: 260, w: 230, h: 100, color: "paper", t: "Divider", s: "10kΩ + 10kΩ" })
+  .node({ id: "adc", x: 40, y: 260, w: 200, h: 100, color: "cyan", t: "ADS1115", s: "A0, 16-bit" })
+  .wire({ from: "pico:r", to: "txs:l", both: true, label: "An", at: [280, 80] })
+  .wire({ from: "txs:r", to: "r:l", both: true, label: "Bn", at: [590, 80] })
+  .wire({ from: "r:r", to: "zif:l", both: true, label: "Pn", at: [880, 80], dots: [[850, 100]] })
+  .wire({ from: [850, 100], fromSide: "b", to: "mux:t:0.26", label: "tap", at: [850, 200] })
+  .wire({ from: "mux:l", to: "div:r" })
+  .wire({ from: "div:l", to: "adc:r", label: "ADC_A0", at: [345, 290] })
+  .wire({ from: "adc:t", to: "pico:b", label: "I2C" })
+  .text({ x: 790, y: 380, html: "Repeated for 14 lines. Pin 8 is GND; pin 15 or 16 is VCC." })
+  .render();
+</script></body></html>

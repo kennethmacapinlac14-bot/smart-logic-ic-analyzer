@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Power Distribution of the Analyzer</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script></head>
+<body><div id="fig"></div>
+<script>
+const L = [["d", "7B display board", "5V input"], ["p", "Pico 2 VSYS", "via 1N5819"], ["t", "TXS0108E VB", "×2"], ["i", "INA219 VIN+", "then TPS2553 ×2"], ["s", "SR1 and mux", "5V logic"]];
+const f = FIG.init(1200, 700)
+  .node({ id: "chg", x: 40, y: 40, w: 230, h: 100, color: "paper", t: "12.6V 2A charger", s: "DC5521 input" })
+  .node({ id: "ups", x: 360, y: 30, w: 480, h: 120, color: "pink", t: "Waveshare UPS Module 3S",
+          s: "3× 18650 in series · charges while powering<br>5V 5A output · I2C battery monitor · output switch" })
+  .node({ id: "bat", x: 930, y: 40, w: 230, h: 100, color: "paper", t: "3× 18650 cells", s: "in series, protected" })
+  .wire({ from: "chg:r", to: "ups:l" })
+  .wire({ from: "bat:l", to: "ups:r", both: true })
+  .wire({ from: "ups:b:0.75", to: [720, 230], toSide: "t", noarrow: true, thick: true })
+  .wire({ from: [60, 230], fromSide: "r", to: [1140, 230], toSide: "l", noarrow: true, thick: true, dots: [[720, 230]] })
+  .chip({ x: 60, y: 190, t: "+5V rail", color: "yellow" });
+L.forEach(([id, t, s], k) => {
+  const x = 40 + k * 228;
+  f.node({ id, x, y: 300, w: 200, h: 100, color: k === 0 ? "blue" : k === 1 ? "mint" : k === 2 ? "violet" : k === 3 ? "orange" : "cyan", t, s })
+   .wire({ from: [x + 100, 230], fromSide: "b", to: id + ":t", dots: [[x + 100, 230]] });
+});
+f.wire({ from: "p:b", to: [368, 520], toSide: "t", noarrow: true, thick: true })
+ .wire({ from: [60, 520], fromSide: "r", to: [1000, 520], toSide: "l", noarrow: true, thick: true, dots: [[368, 520]] })
+ .chip({ x: 60, y: 480, t: "+3V3 (Pico pin 36)", color: "mint" });
+[["va", "TXS0108E VA, OE"], ["adc", "ADS1115, INA219 logic"], ["pu", "10kΩ pull-ups"]].forEach(([id, t], k) => {
+  const x = 380 + k * 220;
+  f.node({ id, x, y: 590, w: 200, h: 70, color: "paper", t })
+   .wire({ from: [x + 100, 520], fromSide: "b", to: id + ":t", dots: [[x + 100, 520]] });
+});
+f.text({ x: 40, y: 640, html: "USB-C on the 7B board can also feed +5V<br>for bench demonstrations." }).render();
+</script></body></html>

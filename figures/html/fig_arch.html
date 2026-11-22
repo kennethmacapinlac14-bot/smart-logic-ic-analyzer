@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>System Architecture of the Analyzer</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script></head>
+<body><div id="fig"></div>
+<script>
+FIG.init(1200, 820)
+  .node({ id: "ups", x: 40, y: 50, w: 190, h: 100, color: "pink", t: "Waveshare UPS Module 3S", s: "3× 18650, 5V 5A" })
+  .node({ id: "disp", x: 330, y: 40, w: 640, h: 120, color: "blue", t: "Waveshare ESP32-S3-Touch-LCD-7B",
+         s: "Touch UI (LVGL) · fault classifier · encyclopedia<br>LLM link over Wi-Fi · test logs on microSD" })
+  .panel({ x: 40, y: 250, w: 1120, h: 170, title: "Raspberry Pi Pico 2 · test engine", chip: "mint", chipX: 300 })
+  .node({ id: "pio", x: 80, y: 295, w: 320, h: 90, color: "paper", t: "PIO drive and capture", s: "GP2–GP15" })
+  .node({ id: "i2c", x: 440, y: 295, w: 320, h: 90, color: "paper", t: "I2C master, SR1 register", s: "GP18–GP22" })
+  .node({ id: "vcc", x: 800, y: 295, w: 320, h: 90, color: "paper", t: "VCC enable, FAULT inputs", s: "GP17, GP26, GP27" })
+  .node({ id: "lvl", x: 80, y: 500, w: 320, h: 100, color: "violet", t: "Level shifting", s: "TXS0108E ×2, 330Ω ×14" })
+  .node({ id: "meas", x: 440, y: 500, w: 320, h: 100, color: "cyan", t: "Measurement", s: "CD74HC4067 mux, ÷2 divider, ADS1115" })
+  .node({ id: "pwr", x: 800, y: 500, w: 320, h: 100, color: "orange", t: "Power switching", s: "INA219, TPS2553 ×2" })
+  .node({ id: "zif", x: 440, y: 680, w: 320, h: 100, color: "yellow", t: "16-pin ZIF socket", s: "chip under test" })
+  .wire({ from: "ups:r", to: "disp:l", label: "5V", at: [280, 86] })
+  .wire({ from: "ups:b", to: [135, 250], toSide: "t", label: "5V to the analyzer rail", at: [135, 205] })
+  .wire({ from: "disp:b:0.75", to: [810, 250], toSide: "t", both: true, label: "UART · 3 wires (GP0, GP1, GND)", at: [810, 205] })
+  .wire({ from: "pio:b", to: "lvl:t", both: true, label: "14 DUT lines" })
+  .wire({ from: "i2c:b", to: "meas:t", both: true, label: "I2C, mux select" })
+  .wire({ from: "vcc:b", to: "pwr:t", both: true, label: "EN, FAULT, I2C" })
+  .wire({ from: "lvl:b", to: "zif:l", both: true, label: "P1–P7, P9–P15", at: [240, 690] })
+  .wire({ from: "zif:t", to: "meas:b", label: "pin voltages" })
+  .wire({ from: "pwr:b", to: "zif:r", label: "VCC to pin 15 or 16", at: [960, 690] })
+  .text({ x: 800, y: 760, html: "+3V3 for logic comes from the Pico's regulator." })
+  .render();
+</script></body></html>

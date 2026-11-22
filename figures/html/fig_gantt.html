@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Gantt Chart of the Study</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script>
+<style>
+.cell { position: absolute; border-left: 1.5px solid #CFC8B9; }
+.wk { position: absolute; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 15px; transform: translateX(-50%); }
+.task { position: absolute; font-size: 14.5px; font-weight: 600; transform: translateY(-50%); white-space: nowrap; }
+.task.ph { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+.bar { position: absolute; border: 2.5px solid var(--ink); border-radius: 9px; box-shadow: 4px 4px 9px var(--shade), -4px -4px 9px var(--light); }
+.ms { position: absolute; width: 20px; height: 20px; background: var(--ink); transform: translate(-50%, -50%) rotate(45deg); }
+</style></head>
+<body><div id="fig"></div>
+<script>
+const X0 = 420, CW = 74, Y0 = 80, RH = 40, WEEKS = 10;
+const rows = [
+  ["Waterfall phase", null, null, null, "ph"],
+  ["Requirements and literature review", 1, 1, "blue"],
+  ["System design, BOM, and test cases", 1, 2, "blue"],
+  ["Procurement and workspace setup", 2, 2, "blue"],
+  ["Design review with the adviser", 2, null, "ms"],
+  ["Agile phase", null, null, null, "ph"],
+  ["Sprint 1: hardware bring-up, test engine", 3, 4, "pink"],
+  ["Sprint 2: parametric sweep, touchscreen UI", 5, 6, "pink"],
+  ["Sprint 3: training rig, data, encyclopedia", 7, 8, "pink"],
+  ["Sprint 4: classifier, assistant, integration", 9, 10, "pink"],
+  ["Sprint reviews", [4, 6, 8, 10], null, "ms"],
+  ["ISO/IEC 25010:2023 evaluation", 10, 10, "yellow"],
+  ["Continuous", null, null, null, "ph"],
+  ["Manuscript writing and revision", 1, 10, "mint"],
+  ["Final defense", 10, null, "ms"],
+];
+const H = Y0 + rows.length * RH + 40;
+FIG.init(1200, H);
+const later = [], add = (cls, st, html = "") => later.push([cls, st, html]);
+for (let w = 0; w <= WEEKS; w++) add("cell", { left: X0 + w * CW + "px", top: Y0 - 10 + "px", height: rows.length * RH + 10 + "px" });
+for (let w = 1; w <= WEEKS; w++) add("wk", { left: X0 + (w - 0.5) * CW + "px", top: "40px" }, "W" + w);
+rows.forEach(([name, a, b, col, kind], i) => {
+  const yc = Y0 + i * RH + RH / 2;
+  add("task" + (kind === "ph" ? " ph" : ""), { left: "30px", top: yc + "px" }, name);
+  if (kind === "ph") return;
+  if (col === "ms") for (const wk of [].concat(a)) add("ms", { left: X0 + wk * CW - 14 + "px", top: yc + "px" });
+  else add("bar", { left: X0 + (a - 1) * CW + 6 + "px", top: yc - 13 + "px", width: (b - a + 1) * CW - 12 + "px", height: "26px", background: `var(--${col})` });
+});
+add("note", { left: "30px", top: H - 30 + "px" }, "Bars: planned work. Diamonds: reviews and milestones at the end of the week.");
+FIG.render();
+const fig = document.getElementById("fig");
+for (const [cls, st, html] of later) { const e = document.createElement("div"); e.className = cls; Object.assign(e.style, st); e.innerHTML = html; fig.appendChild(e); }
+</script></body></html>

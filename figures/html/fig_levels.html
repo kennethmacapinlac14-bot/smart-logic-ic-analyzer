@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Input Thresholds and Output Levels of 74LS and 74HC Logic</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script>
+<style>
+.zone { position: absolute; border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  text-align: center; font-weight: 700; font-size: 15px; line-height: 1.2; }
+.hatch { background: repeating-linear-gradient(45deg, var(--paper) 0 8px, #E9E2D2 8px 16px); }
+.tick { position: absolute; height: 2px; background: var(--ink); }
+.axl { position: absolute; font-size: 14px; font-weight: 600; transform: translate(-100%, -50%); }
+.mk { position: absolute; height: 0; border-top: 3px solid var(--ink); }
+.mk.in { border-top: 3px dashed var(--ink); }
+.mkl { position: absolute; font-size: 14.5px; font-weight: 600; transform: translateY(-50%); white-space: nowrap; }
+</style></head>
+<body><div id="fig"></div>
+<script>
+const W = 1200, H = 690, y0 = 110, bot = 620, px = v => bot - (v / 5) * (bot - y0);
+FIG.init(W, H);
+const fig = document.getElementById("fig");
+const add = (cls, st, html = "") => { const e = document.createElement("div"); e.className = cls; Object.assign(e.style, st); e.innerHTML = html; fig.appendChild(e); return e; };
+// axis
+add("tick", { left: "120px", top: y0 + "px", width: "3px", height: (bot - y0) + "px" });
+for (let v = 0; v <= 5; v++) { add("tick", { left: "108px", top: px(v) - 1 + "px", width: "15px" }); add("axl", { left: "100px", top: px(v) + "px" }, v + "V"); }
+add("note", { left: "30px", top: "12px", fontWeight: 700, color: "var(--ink)" }, "Voltage (VCC = 5V; HC limits at VCC = 4.5V)");
+const fams = [
+  ["74LS (TTL)", 200, { VOL: 0.5, VIL: 0.8, VIH: 2.0, VOHmin: 2.7, VOHtyp: 3.4 }],
+  ["74HC (CMOS)", 700, { VOL: 0.26, VIL: 1.35, VIH: 3.15, VOHmin: 3.98, VOHtyp: 4.3 }],
+];
+for (const [name, x, v] of fams) {
+  const w = 210;
+  add("chip", { position: "absolute", left: x + 40 + "px", top: "60px", background: "var(--paper)" }, name);
+  add("zone", { left: x + "px", top: px(v.VIL) + "px", width: w + "px", height: px(0) - px(v.VIL) + "px", background: "var(--blue)" }, "valid LOW<br>input");
+  add("zone hatch", { left: x + "px", top: px(v.VIH) + "px", width: w + "px", height: px(v.VIL) - px(v.VIH) + "px", borderTop: "none", borderBottom: "none" }, "undefined");
+  add("zone", { left: x + "px", top: px(5) + "px", width: w + "px", height: px(v.VIH) - px(5) + "px", background: "var(--mint)" }, "valid HIGH<br>input");
+  const marks = [["VOL max", v.VOL, 0], ["VIL max", v.VIL, 1], ["VIH min", v.VIH, 1], ["VOH min", v.VOHmin, 0], ["VOH typ", v.VOHtyp, 0]];
+  for (const [k, val, isIn] of marks) {
+    add("mk" + (isIn ? " in" : ""), { left: x + w + "px", top: px(val) - 1 + "px", width: "60px" });
+    add("mkl", { left: x + w + 70 + "px", top: px(val) + "px" }, `${k} ${val.toFixed(2)}V`);
+  }
+}
+add("note", { left: "200px", top: "645px" }, "Solid marks: output levels the driver guarantees. Dashed marks: input thresholds the receiver needs.");
+FIG.render();
+</script></body></html>

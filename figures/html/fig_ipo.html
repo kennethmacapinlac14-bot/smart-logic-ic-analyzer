@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Conceptual Framework of the Smart Logic IC Analyzer</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script></head>
+<body><div id="fig"></div>
+<script>
+const card = (title, col, items) => `<span class="chip" style="background:var(--paper);margin-bottom:14px">${title}</span><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+FIG.init(1200, 540)
+  .node({ id: "in", x: 40, y: 40, w: 340, h: 260, color: "blue", cls: "left top",
+    html: card("Input", "blue", ["Chip part number chosen on the touchscreen", "Pinout and test vectors from chips.json", "Chip under test in the ZIF socket", "Labeled runs from the training rig", "User questions to the assistant"]) })
+  .node({ id: "pr", x: 430, y: 40, w: 340, h: 260, color: "pink", cls: "left top",
+    html: card("Process", "pink", ["Functional test: PIO vector drive and capture", "Parametric sweep: pin voltages and supply current", "Feature extraction per pin", "Fault-type classifier and marginal score", "LLM explanation grounded in chip data and result"]) })
+  .node({ id: "out", x: 820, y: 40, w: 340, h: 260, color: "mint", cls: "left top",
+    html: card("Output", "mint", ["Pass, fail, or marginal verdict", "Faulty pins marked on the socket diagram", "Fault type for each pin", "Plain-language explanation", "Test log on microSD"]) })
+  .node({ id: "ev", x: 330, y: 400, w: 540, h: 100, color: "yellow", t: "Evaluation", s: "ISO/IEC 25010:2023 test cases and pass–fail criteria" })
+  .wire({ from: "in:r", to: "pr:l", thick: true })
+  .wire({ from: "pr:r", to: "out:l", thick: true })
+  .wire({ from: "out:b", to: "ev:r", label: "results", at: [990, 360] })
+  .wire({ from: "ev:l", to: "pr:b:0.3", via: [[230, 450], [230, 345], [532, 345]], dash: true, label: "refine in the next sprint", at: [380, 345] })
+  .render();
+</script></body></html>

@@ -1,0 +1,73 @@
+/* Thesis figure theme: neumorphism (shape, depth) + neo-brutalism (color, ink outlines).
+   Every custom figure in the manuscript is an HTML page that uses this file. */
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  /* neumorphic base */
+  --bg: #ECE8DF;
+  --shade: #C9C3B6;      /* dark shadow */
+  --light: #FFFFFF;      /* light shadow */
+  /* neo-brutalist palette (all pass WCAG 2.2 AA with --ink text) */
+  --ink: #111111;
+  --yellow: #FFD84D;
+  --pink: #FF9EC4;
+  --blue: #8DBBFF;
+  --mint: #82E3B8;
+  --violet: #C2A8FF;
+  --orange: #FFB067;
+  --red: #FF7A7A;
+  --cyan: #79DCEB;
+  --paper: #FFFDF7;
+  --muted: #4A4740;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+#fig { position: relative; background: var(--bg); overflow: hidden; }
+
+/* raised group panel (neumorphic) */
+.panel { position: absolute; border-radius: 22px; background: var(--bg);
+  box-shadow: 9px 9px 18px var(--shade), -9px -9px 18px var(--light); }
+.panel.inset { box-shadow: inset 7px 7px 14px var(--shade), inset -7px -7px 14px var(--light); }
+.panel > .chip { position: absolute; left: 18px; top: -15px; }
+
+/* neo-brutalist label chip */
+.chip { display: inline-block; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-size: 16px;
+  letter-spacing: .04em; text-transform: uppercase; padding: 4px 12px; border: 2.5px solid var(--ink);
+  border-radius: 10px; background: var(--yellow); white-space: nowrap; }
+
+/* node: colored card, ink outline, soft neumorphic depth */
+.node { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; border: 2.5px solid var(--ink); border-radius: 14px; padding: 6px 10px;
+  box-shadow: 7px 7px 14px var(--shade), -7px -7px 14px var(--light); line-height: 1.22; }
+.node.pill { border-radius: 999px; }
+.node.flat { box-shadow: none; }
+.node.dashed { border-style: dashed; }
+.node.left { align-items: flex-start; text-align: left; }
+.node .t { font-weight: 700; font-size: 19px; }
+.node .s { font-weight: 400; font-size: 16px; margin-top: 3px; color: #1d1b17; }
+.node ul { list-style: none; text-align: left; font-size: 16px; line-height: 1.35; }
+.node li::before { content: "■ "; font-size: 10px; vertical-align: 2px; }
+
+.diamond { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-weight: 700; font-size: 17px; line-height: 1.2; }
+.diamond svg { position: absolute; left: 0; top: 0; overflow: visible;
+  filter: drop-shadow(6px 6px 7px var(--shade)) drop-shadow(-6px -6px 7px var(--light)); }
+.diamond span { position: relative; padding: 0 18%; }
+
+.lbl { position: absolute; font-size: 15px; font-weight: 600; background: var(--bg); padding: 1px 6px;
+  border-radius: 6px; white-space: nowrap; transform: translate(-50%, -50%); }
+.lbl.left { transform: translate(0, -50%); }
+.lbl.plain { background: transparent; }
+.note { position: absolute; font-size: 15px; color: var(--muted); }
+.title { position: absolute; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-size: 18px; }
+
+svg.wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+svg.wires path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: miter; stroke-linecap: butt; }
+svg.wires path.dash { stroke-dasharray: 7 5; }
+svg.wires path.thick { stroke-width: 4; }
+svg.wires circle.dot { fill: var(--ink); }
+.node.top { justify-content: flex-start; padding-top: 18px; }
