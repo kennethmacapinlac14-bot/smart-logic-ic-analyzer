@@ -1,5 +1,14 @@
 # Changelog
 
+## v3 (2026-11-23)
+- Chapter 2 rewritten: each source has its own discussion of content and relevance, with a figure or table taken from it (open-access figures reprinted under their licenses, patent drawings reproduced; paywalled sources shown as tables of their reported data).
+- Literature limited to 2021 or later and patents to 2016 or later; older references replaced in Chapters 1 and 3. Datasheets, standards, and software documentation are treated as current technical references.
+- Development-model sources moved from Chapter 2 to Section 3.1.
+- Chapter 3: real photos of every hardware component with credits, software components with official logos, isometric enclosure with dimensions (3.4.8), new Waterfall-Agile figure and text.
+- Custom figures now have a 1.75px black border and shadow.
+- Source PDFs and pages saved in references/sources/.
+- TODO: replace the proposed enclosure figure with a photo of the built prototype in Chapter 4.
+
 ## v2 (2026-11-22)
 - Chapter 2 regrouped: 2.1 Review of Related Literature and Systems (groups A to H),
   2.2 Review of Related Patents (seven patents), 2.3 Synthesis, 2.4 Proposed Solution Matrix.

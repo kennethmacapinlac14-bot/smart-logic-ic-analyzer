@@ -1,0 +1,1707 @@
+
+<!DOCTYPE html>
+<html lang="en-US" prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb#">
+
+<head>
+    <script>
+        // Define dataLayer and the gtag function.
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        });
+    </script>
+    <script>
+    (function(w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start': new Date().getTime(),
+            event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PV5QFSQ');
+    </script>
+  
+	<!-- Favicons -->
+	<link rel="apple-touch-icon" sizes="76x76" href="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/favicons/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/favicons/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/favicons/favicon-16x16.png">
+	<link rel="mask-icon" href="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/favicons/safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="msapplication-TileColor" content="#da532c">
+	<meta name="theme-color" content="#ffffff">
+
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Tracking script (Pumble & Plaky) -->
+    <script>
+const ATTRIBUTION_COOKIE_EXPIRATION_DAYS = 240;
+
+// Cookies
+const ATTRIBUTION_GROWTH = "ATTRIBUTION_GROWTH";
+
+// LocalStorage
+const PLAKY_SEO_EVENTS_USER = "plaky-seo-events-user";
+
+let analyticsUserId;
+
+const Cookie = {
+  resolveDomain: () => {
+    const domain = new URL(window.location.href).host
+      .split(".")
+      .slice(-2)
+      .join(".");
+    return domain.indexOf("localhost") > -1 ? "localhost" : "." + domain;
+  },
+  setCookie: (name, value, expireDays) => {
+    const expirationDate = new Date();
+    expirationDate.setTime(
+      expirationDate.getTime() + expireDays * 24 * 60 * 60 * 1000
+    );
+    const expires = "expires=" + expirationDate.toUTCString();
+    const cookieValue =
+      name +
+      "=" +
+      value +
+      "; " +
+      expires +
+      "; domain=" +
+      Cookie.resolveDomain() +
+      "; path=/; SameSite=None; Secure";
+    document.cookie = cookieValue;
+  },
+};
+
+const makeSEOEventPostRequest = (data, keepAlive = false) => {
+  fetch("https://api.plaky.com/analytics/events/seo-events", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+    keepalive: keepAlive,
+  })
+    .then((response) => response)
+    .catch((error) => console.error("Error: ", error));
+};
+
+const loadToken = () => {
+  analyticsUserId = localStorage.getItem(PLAKY_SEO_EVENTS_USER);
+  if (!analyticsUserId) {
+    analyticsUserId =
+      Date.now().toString(36) + Math.random().toString(36).substring(2);
+    localStorage.setItem(PLAKY_SEO_EVENTS_USER, analyticsUserId);
+  }
+};
+
+const sendVisitRequest = () => {
+  let visitAnalyticsBody = {
+    event: "visit",
+    userId: analyticsUserId,
+    pageUrl: window.location.href,
+    referrer: document.referrer
+  };
+
+  makeSEOEventPostRequest(visitAnalyticsBody);
+};
+
+const setGrowthCookie = () => {
+  Cookie.setCookie(
+    ATTRIBUTION_GROWTH,
+    window.btoa(
+      JSON.stringify({
+        user: localStorage.getItem(PLAKY_SEO_EVENTS_USER),
+        pageURL: encodeURIComponent(window.location.href),
+      })
+    ),
+    ATTRIBUTION_COOKIE_EXPIRATION_DAYS
+  );
+};
+
+const handleLinkClick = (event) => {
+  const targetElementAnchor = event.target.closest("a");
+
+  if (targetElementAnchor) {
+    let section = targetElementAnchor.textContent.trim();
+    let clickAnalyticsBody = {
+      event: "click",
+      userId: analyticsUserId,
+      pageUrl: window.location.href,
+      section: section,
+      referrer: document.referrer
+    };
+
+    makeSEOEventPostRequest(clickAnalyticsBody, true);
+  }
+};
+
+document.addEventListener("click", handleLinkClick);
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadToken();
+  sendVisitRequest();
+  setGrowthCookie();
+});
+
+</script>    <!-- PostHog script (Clockify) -->
+    
+
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>A Guide to Hybrid Project Management</title>
+	<meta name="description" content="Hybrid project management combines predictive (Waterfall) and adaptive (Agile) methodologies to create a custom approach." />
+	<link rel="canonical" href="https://plaky.com/learn/project-management/hybrid-project-management/" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":["Article","BlogPosting"],"@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/#article","isPartOf":{"@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/"},"author":{"name":"Jelena Samolovac","@id":"https:\/\/plaky.com\/learn\/#\/schema\/person\/70b15135b6d333d0fcc3cf0928981298"},"headline":"What Is Hybrid Project Management?","datePublished":"2023-01-25T17:07:38+00:00","dateModified":"2026-07-10T06:47:54+00:00","mainEntityOfPage":{"@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/"},"wordCount":4297,"image":{"@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/#primaryimage"},"thumbnailUrl":"https:\/\/plaky.com\/learn\/wp-content\/uploads\/2023\/01\/Hybrid-project-management-social.png","articleSection":["Methodologies","Project Management Hub"],"inLanguage":"en-US"},{"@type":"WebPage","@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/","url":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/","name":"A Guide to Hybrid Project Management","isPartOf":{"@id":"https:\/\/plaky.com\/learn\/#website"},"primaryImageOfPage":{"@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/#primaryimage"},"image":{"@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/#primaryimage"},"thumbnailUrl":"https:\/\/plaky.com\/learn\/wp-content\/uploads\/2023\/01\/Hybrid-project-management-social.png","datePublished":"2023-01-25T17:07:38+00:00","dateModified":"2026-07-10T06:47:54+00:00","author":{"@id":"https:\/\/plaky.com\/learn\/#\/schema\/person\/70b15135b6d333d0fcc3cf0928981298"},"description":"Hybrid project management combines predictive (Waterfall) and adaptive (Agile) methodologies to create a custom approach.","breadcrumb":{"@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/#primaryimage","url":"https:\/\/plaky.com\/learn\/wp-content\/uploads\/2023\/01\/Hybrid-project-management-social.png","contentUrl":"https:\/\/plaky.com\/learn\/wp-content\/uploads\/2023\/01\/Hybrid-project-management-social.png","width":1200,"height":600},{"@type":"BreadcrumbList","@id":"https:\/\/plaky.com\/learn\/project-management\/hybrid-project-management\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/plaky.com\/learn\/"},{"@type":"ListItem","position":2,"name":"What Is Hybrid Project Management?"}]},{"@type":"WebSite","@id":"https:\/\/plaky.com\/learn\/#website","url":"https:\/\/plaky.com\/learn\/","name":"Plaky Learn","description":"Improve task &amp; project management","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/plaky.com\/learn\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Person","@id":"https:\/\/plaky.com\/learn\/#\/schema\/person\/70b15135b6d333d0fcc3cf0928981298","name":"Jelena Samolovac","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/secure.gravatar.com\/avatar\/c3a4ed86379ca68081385961972d172414cf80a10227819d8feebfa6d3389da9?s=96&d=mm&r=g","url":"https:\/\/secure.gravatar.com\/avatar\/c3a4ed86379ca68081385961972d172414cf80a10227819d8feebfa6d3389da9?s=96&d=mm&r=g","contentUrl":"https:\/\/secure.gravatar.com\/avatar\/c3a4ed86379ca68081385961972d172414cf80a10227819d8feebfa6d3389da9?s=96&d=mm&r=g","caption":"Jelena Samolovac"},"description":"With 7 years of writing experience on topics related to productivity, organization, communication, and management, Jelena currently contributes to long-term marketing efforts for B2B SaaS. She has spent the last 4+ years covering simplified project management. Always looking for a way to hack her brain into being more productive using various tricks and tools, she aims to share her findings with her readers in a digestible way — and help small, medium, and enterprise-level organizations improve their project management. She is a Professor of English Language and Literature with an MA in American modern literature from the University of Belgrade.","sameAs":["https:\/\/www.linkedin.com\/in\/jelena-kalaba\/"],"url":"https:\/\/plaky.com\/learn\/author\/jelena-samolovac\/"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://plaky.com/learn/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fplaky.com%2Flearn%2Fproject-management%2Fhybrid-project-management%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://plaky.com/learn/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fplaky.com%2Flearn%2Fproject-management%2Fhybrid-project-management%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:1.25em 2.375em}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://plaky.com/learn/wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-image-inline-css">
+.wp-block-image>a,.wp-block-image>figure>a{display:inline-block}.wp-block-image img{box-sizing:border-box;height:auto;max-width:100%;vertical-align:bottom}@media not (prefers-reduced-motion){.wp-block-image img.hide{visibility:hidden}.wp-block-image img.show{animation:show-content-image .4s}}.wp-block-image[style*=border-radius] img,.wp-block-image[style*=border-radius]>a{border-radius:inherit}.wp-block-image.has-custom-border img{box-sizing:border-box}.wp-block-image.aligncenter{text-align:center}.wp-block-image.alignfull>a,.wp-block-image.alignwide>a{width:100%}.wp-block-image.alignfull img,.wp-block-image.alignwide img{height:auto;width:100%}.wp-block-image .aligncenter,.wp-block-image .alignleft,.wp-block-image .alignright,.wp-block-image.aligncenter,.wp-block-image.alignleft,.wp-block-image.alignright{display:table}.wp-block-image .aligncenter>figcaption,.wp-block-image .alignleft>figcaption,.wp-block-image .alignright>figcaption,.wp-block-image.aligncenter>figcaption,.wp-block-image.alignleft>figcaption,.wp-block-image.alignright>figcaption{caption-side:bottom;display:table-caption}.wp-block-image .alignleft{float:left;margin:.5em 1em .5em 0}.wp-block-image .alignright{float:right;margin:.5em 0 .5em 1em}.wp-block-image .aligncenter{margin-left:auto;margin-right:auto}.wp-block-image :where(figcaption){margin-bottom:1em;margin-top:.5em}.wp-block-image.is-style-circle-mask img{border-radius:9999px}@supports ((-webkit-mask-image:none) or (mask-image:none)) or (-webkit-mask-image:none){.wp-block-image.is-style-circle-mask img{border-radius:0;-webkit-mask-image:url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50"/></svg>');mask-image:url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50"/></svg>');mask-mode:alpha;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain}}:root :where(.wp-block-image.is-style-rounded img,.wp-block-image .is-style-rounded img){border-radius:9999px}.wp-block-image figure{margin:0}.wp-lightbox-container{display:flex;flex-direction:column;position:relative}.wp-lightbox-container img{cursor:zoom-in}.wp-lightbox-container img:hover+button{opacity:1}.wp-lightbox-container button{align-items:center;backdrop-filter:blur(16px) saturate(180%);background-color:rgba(90,90,90,.25);border:none;border-radius:4px;cursor:zoom-in;display:flex;height:20px;justify-content:center;opacity:0;padding:0;position:absolute;right:16px;text-align:center;top:16px;width:20px;z-index:100}@media not (prefers-reduced-motion){.wp-lightbox-container button{transition:opacity .2s ease}}.wp-lightbox-container button:focus-visible{outline:3px auto rgba(90,90,90,.25);outline:3px auto -webkit-focus-ring-color;outline-offset:3px}.wp-lightbox-container button:hover{cursor:pointer;opacity:1}.wp-lightbox-container button:focus{opacity:1}.wp-lightbox-container button:focus,.wp-lightbox-container button:hover,.wp-lightbox-container button:not(:hover):not(:active):not(.has-background){background-color:rgba(90,90,90,.25);border:none}.wp-lightbox-overlay{box-sizing:border-box;cursor:zoom-out;height:100vh;left:0;overflow:hidden;position:fixed;top:0;visibility:hidden;width:100%;z-index:100000}.wp-lightbox-overlay .wp-lightbox-close-button{align-items:center;cursor:pointer;display:flex;font-family:inherit;gap:8px;justify-content:center;line-height:1;min-height:40px;min-width:40px;padding:0 4px;position:absolute;right:calc(env(safe-area-inset-right) + 16px);top:calc(env(safe-area-inset-top) + 16px);z-index:5000000}.wp-lightbox-overlay .wp-lightbox-close-button:focus,.wp-lightbox-overlay .wp-lightbox-close-button:hover,.wp-lightbox-overlay .wp-lightbox-close-button:not(:hover):not(:active):not(.has-background){background:none;border:none}.wp-lightbox-overlay .wp-lightbox-close-button:has(.wp-lightbox-close-text:not([hidden])) .wp-lightbox-close-icon svg{height:1em;width:1em}.wp-lightbox-overlay .wp-lightbox-close-icon svg{display:block}.wp-lightbox-overlay .wp-lightbox-navigation-button-next,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev{align-items:center;bottom:16px;cursor:pointer;display:flex;font-family:inherit;gap:4px;justify-content:center;line-height:1;min-height:40px;min-width:40px;padding:0 8px;position:absolute;z-index:2000002}.wp-lightbox-overlay .wp-lightbox-navigation-button-next[hidden],.wp-lightbox-overlay .wp-lightbox-navigation-button-prev[hidden]{display:none}@media (min-width:960px){.wp-lightbox-overlay .wp-lightbox-navigation-button-next,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev{bottom:50%;transform:translateY(-50%)}}.wp-lightbox-overlay .wp-lightbox-navigation-button-next:focus,.wp-lightbox-overlay .wp-lightbox-navigation-button-next:hover,.wp-lightbox-overlay .wp-lightbox-navigation-button-next:not(:hover):not(:active):not(.has-background),.wp-lightbox-overlay .wp-lightbox-navigation-button-prev:focus,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev:hover,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev:not(:hover):not(:active):not(.has-background){background:none;border:none;padding:0 8px}.wp-lightbox-overlay .wp-lightbox-navigation-button-next:has(.wp-lightbox-navigation-text:not([hidden])) .wp-lightbox-navigation-icon svg,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev:has(.wp-lightbox-navigation-text:not([hidden])) .wp-lightbox-navigation-icon svg{display:block;height:1.5em;width:1.5em}.wp-lightbox-overlay .wp-lightbox-navigation-button-prev{left:calc(env(safe-area-inset-left) + 16px)}.wp-lightbox-overlay .wp-lightbox-navigation-button-next{right:calc(env(safe-area-inset-right) + 16px)}.wp-lightbox-overlay .wp-lightbox-navigation-icon svg{vertical-align:middle}.wp-lightbox-overlay .lightbox-image-container{height:var(--wp--lightbox-container-height);left:50%;overflow:hidden;position:absolute;top:50%;transform:translate(-50%,-50%);transform-origin:top left;width:var(--wp--lightbox-container-width);z-index:2000001}.wp-lightbox-overlay .wp-block-image{align-items:center;box-sizing:border-box;display:flex;height:100%;justify-content:center;margin:0;position:relative;transform-origin:0 0;width:100%;z-index:3000000}.wp-lightbox-overlay .wp-block-image img{height:var(--wp--lightbox-image-height);min-height:var(--wp--lightbox-image-height);min-width:var(--wp--lightbox-image-width);width:var(--wp--lightbox-image-width)}.wp-lightbox-overlay .wp-block-image figcaption{display:none}.wp-lightbox-overlay button{background:none;border:none}.wp-lightbox-overlay .scrim{background-color:#fff;height:100%;opacity:.9;position:absolute;width:100%;z-index:2000000}.wp-lightbox-overlay.active{visibility:visible}@media not (prefers-reduced-motion){.wp-lightbox-overlay.active{animation:turn-on-visibility .25s both}.wp-lightbox-overlay.active img{animation:turn-on-visibility .35s both}.wp-lightbox-overlay.show-closing-animation:not(.active){animation:turn-off-visibility .35s both}.wp-lightbox-overlay.show-closing-animation:not(.active) img{animation:turn-off-visibility .25s both}.wp-lightbox-overlay.zoom.active{animation:none;opacity:1;visibility:visible}.wp-lightbox-overlay.zoom.active .lightbox-image-container{animation:lightbox-zoom-in .4s}.wp-lightbox-overlay.zoom.active .lightbox-image-container img{animation:none}.wp-lightbox-overlay.zoom.active .scrim{animation:turn-on-visibility .4s forwards}.wp-lightbox-overlay.zoom.show-closing-animation:not(.active){animation:none}.wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .lightbox-image-container{animation:lightbox-zoom-out .4s}.wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .lightbox-image-container img{animation:none}.wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .scrim{animation:turn-off-visibility .4s forwards}}@keyframes show-content-image{0%{visibility:hidden}99%{visibility:hidden}to{visibility:visible}}@keyframes turn-on-visibility{0%{opacity:0}to{opacity:1}}@keyframes turn-off-visibility{0%{opacity:1;visibility:visible}99%{opacity:0;visibility:visible}to{opacity:0;visibility:hidden}}@keyframes lightbox-zoom-in{0%{transform:translate(calc((-100vw + var(--wp--lightbox-scrollbar-width))/2 + var(--wp--lightbox-initial-left-position)),calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale))}to{transform:translate(-50%,-50%) scale(1)}}@keyframes lightbox-zoom-out{0%{transform:translate(-50%,-50%) scale(1);visibility:visible}99%{visibility:visible}to{transform:translate(calc((-100vw + var(--wp--lightbox-scrollbar-width))/2 + var(--wp--lightbox-initial-left-position)),calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));visibility:hidden}}
+/*# sourceURL=https://plaky.com/learn/wp-includes/blocks/image/style.min.css */
+</style>
+<style id="wp-block-list-inline-css">
+ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:1.25em 2.375em}
+/*# sourceURL=https://plaky.com/learn/wp-includes/blocks/list/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://plaky.com/learn/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-group-inline-css">
+.wp-block-group{box-sizing:border-box}:where(.wp-block-group.wp-block-group-is-layout-constrained){position:relative}
+/*# sourceURL=https://plaky.com/learn/wp-includes/blocks/group/style.min.css */
+</style>
+<style id="wp-block-spacer-inline-css">
+.wp-block-spacer{clear:both}
+/*# sourceURL=https://plaky.com/learn/wp-includes/blocks/spacer/style.min.css */
+</style>
+<style id="wp-block-table-inline-css">
+.wp-block-table{overflow-x:auto}.wp-block-table table{border-collapse:collapse;width:100%}.wp-block-table thead{border-bottom:3px solid}.wp-block-table tfoot{border-top:3px solid}.wp-block-table td,.wp-block-table th{border:1px solid;padding:.5em}.wp-block-table .has-fixed-layout{table-layout:fixed;width:100%}.wp-block-table .has-fixed-layout td,.wp-block-table .has-fixed-layout th{word-break:break-word}.wp-block-table.aligncenter,.wp-block-table.alignleft,.wp-block-table.alignright{display:table;width:auto}.wp-block-table.aligncenter td,.wp-block-table.aligncenter th,.wp-block-table.alignleft td,.wp-block-table.alignleft th,.wp-block-table.alignright td,.wp-block-table.alignright th{word-break:break-word}.wp-block-table .has-subtle-light-gray-background-color{background-color:#f3f4f5}.wp-block-table .has-subtle-pale-green-background-color{background-color:#e9fbe5}.wp-block-table .has-subtle-pale-blue-background-color{background-color:#e7f5fe}.wp-block-table .has-subtle-pale-pink-background-color{background-color:#fcf0ef}.wp-block-table.is-style-stripes{background-color:transparent;border-collapse:inherit;border-spacing:0}.wp-block-table.is-style-stripes tbody tr:nth-child(odd){background-color:#f0f0f0}.wp-block-table.is-style-stripes.has-subtle-light-gray-background-color tbody tr:nth-child(odd){background-color:#f3f4f5}.wp-block-table.is-style-stripes.has-subtle-pale-green-background-color tbody tr:nth-child(odd){background-color:#e9fbe5}.wp-block-table.is-style-stripes.has-subtle-pale-blue-background-color tbody tr:nth-child(odd){background-color:#e7f5fe}.wp-block-table.is-style-stripes.has-subtle-pale-pink-background-color tbody tr:nth-child(odd){background-color:#fcf0ef}.wp-block-table.is-style-stripes td,.wp-block-table.is-style-stripes th{border-color:transparent}.wp-block-table.is-style-stripes{border-bottom:1px solid #f0f0f0}.wp-block-table .has-border-color td,.wp-block-table .has-border-color th,.wp-block-table .has-border-color tr,.wp-block-table .has-border-color>*{border-color:inherit}.wp-block-table table[style*=border-top-color] tr:first-child,.wp-block-table table[style*=border-top-color] tr:first-child td,.wp-block-table table[style*=border-top-color] tr:first-child th,.wp-block-table table[style*=border-top-color]>*,.wp-block-table table[style*=border-top-color]>* td,.wp-block-table table[style*=border-top-color]>* th{border-top-color:inherit}.wp-block-table table[style*=border-top-color] tr:not(:first-child){border-top-color:currentColor}.wp-block-table table[style*=border-right-color] td:last-child,.wp-block-table table[style*=border-right-color] th,.wp-block-table table[style*=border-right-color] tr,.wp-block-table table[style*=border-right-color]>*{border-right-color:inherit}.wp-block-table table[style*=border-bottom-color] tr:last-child,.wp-block-table table[style*=border-bottom-color] tr:last-child td,.wp-block-table table[style*=border-bottom-color] tr:last-child th,.wp-block-table table[style*=border-bottom-color]>*,.wp-block-table table[style*=border-bottom-color]>* td,.wp-block-table table[style*=border-bottom-color]>* th{border-bottom-color:inherit}.wp-block-table table[style*=border-bottom-color] tr:not(:last-child){border-bottom-color:currentColor}.wp-block-table table[style*=border-left-color] td:first-child,.wp-block-table table[style*=border-left-color] th,.wp-block-table table[style*=border-left-color] tr,.wp-block-table table[style*=border-left-color]>*{border-left-color:inherit}.wp-block-table table[style*=border-style] td,.wp-block-table table[style*=border-style] th,.wp-block-table table[style*=border-style] tr,.wp-block-table table[style*=border-style]>*{border-style:inherit}.wp-block-table table[style*=border-width] td,.wp-block-table table[style*=border-width] th,.wp-block-table table[style*=border-width] tr,.wp-block-table table[style*=border-width]>*{border-style:inherit;border-width:inherit}
+/*# sourceURL=https://plaky.com/learn/wp-includes/blocks/table/style.min.css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='dashicons-css' href='https://plaky.com/learn/wp-includes/css/dashicons.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='trp-language-switcher-style-css' href='https://plaky.com/learn/wp-content/plugins/translatepress-multilingual/assets/css/trp-language-switcher.css?ver=3.4' media='all' />
+<link rel='stylesheet' id='theme-styles-css' href='https://plaky.com/learn/wp-content/themes/cake-learn/dist/css/tailwind.css' media='all' />
+<link rel="https://api.w.org/" href="https://plaky.com/learn/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://plaky.com/learn/wp-json/wp/v2/posts/1553" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://plaky.com/learn/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel='shortlink' href='https://plaky.com/learn/?p=1553' />
+<!-- Schema optimized by Schema Pro --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jelena Samolovac","email":null,"gender":null,"memberOf":null,"nationality":null,"image":{"@type":"ImageObject","url":"https://secure.gravatar.com/avatar/c3a4ed86379ca68081385961972d172414cf80a10227819d8feebfa6d3389da9?s=96\u0026#038;d=mm\u0026#038;r=g","width":96,"height":96},"jobTitle":"Project management author and researcher","telephone":null,"url":"https://plaky.com/learn/author/jelena-samolovac/"}</script><!-- / Schema optimized by Schema Pro --><link rel="alternate" hreflang="en-US" href="https://plaky.com/learn/project-management/hybrid-project-management/"/>
+<link rel="alternate" hreflang="es-ES" href="https://plaky.com/learn/es/project-management/hybrid-project-management/"/>
+<link rel="alternate" hreflang="pt-BR" href="https://plaky.com/learn/pt/project-management/hybrid-project-management/"/>
+<link rel="alternate" hreflang="en" href="https://plaky.com/learn/project-management/hybrid-project-management/"/>
+<link rel="alternate" hreflang="es" href="https://plaky.com/learn/es/project-management/hybrid-project-management/"/>
+<link rel="alternate" hreflang="pt" href="https://plaky.com/learn/pt/project-management/hybrid-project-management/"/>
+<link rel="alternate" hreflang="x-default" href="https://plaky.com/learn/project-management/hybrid-project-management/"/>
+			<style id="wpsp-style-frontend"></style>
+			
+    <!-- START - Open Graph and Twitter Card Tags 3.5.2 -->
+     <!-- Facebook Open Graph -->
+      <meta property="og:locale" content="en_US"/>
+      <meta property="og:site_name" content="Plaky Learn"/>
+      <meta property="og:title" content="A Guide to Hybrid Project Management"/>
+      <meta property="og:url" content="https://plaky.com/learn/project-management/hybrid-project-management/"/>
+      <meta property="og:type" content="article"/>
+      <meta property="og:description" content="Hybrid project management combines predictive (Waterfall) and adaptive (Agile) methodologies to create a custom approach."/>
+      <meta property="og:image" content="https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-project-management-social.png"/>
+      <meta property="og:image:url" content="https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-project-management-social.png"/>
+      <meta property="og:image:secure_url" content="https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-project-management-social.png"/>
+      <meta property="article:published_time" content="2023-01-25T17:07:38+00:00"/>
+      <meta property="article:modified_time" content="2026-07-10T06:47:54+00:00" />
+      <meta property="og:updated_time" content="2026-07-10T06:47:54+00:00" />
+      <meta property="article:section" content="Methodologies"/>
+      <meta property="article:section" content="Project Management Hub"/>
+     <!-- Google+ / Schema.org -->
+     <!-- Twitter Cards -->
+      <meta name="twitter:title" content="A Guide to Hybrid Project Management"/>
+      <meta name="twitter:url" content="https://plaky.com/learn/project-management/hybrid-project-management/"/>
+      <meta name="twitter:description" content="Hybrid project management combines predictive (Waterfall) and adaptive (Agile) methodologies to create a custom approach."/>
+      <meta name="twitter:image" content="https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-project-management-social.png"/>
+      <meta name="twitter:card" content="summary_large_image"/>
+     <!-- SEO -->
+      <meta name="author" content="Jelena Samolovac"/>
+     <!-- Misc. tags -->
+     <!-- is_singular | yoast_seo -->
+    <!-- END - Open Graph and Twitter Card Tags 3.5.2 -->
+        
+    </head>
+
+<body class="scheme-plaky">
+    <!-- Tracking script (Clockify) -->
+    
+	
+	<header class="bg-white shadow fixed top-0 left-0 z-50 w-full px-2">
+        <nav class="container mx-auto flex items-center justify-between py-4">
+            <div class="flex items-center space-x-1">
+                <!-- Logo with Dropdown -->
+                <div class="relative group">
+                    
+<!-- Product link and logo -->
+<a class="flex items-center space-x-1" href="https://plaky.com">
+    <img class="h-9" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky-by-cake-logo.svg" alt="plaky Logo">
+    <img class="w-4 h-4" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/angle-down.svg" alt="Open dropdown arrow">
+</a>
+
+<!-- Product dropdown -->
+<div class="absolute invisible opacity-0 group-hover:visible group-hover:opacity-100 
+    bg-white border border-gray-200 rounded-md shadow-lg w-60 z-50 p-2 
+    transition-opacity duration-300 ease-in-out">
+    <div class="py-2">
+            <a href="https://plaky.com" class="block p-2 hover:bg-gray-100">
+            <div class="flex items-center space-x-3">
+                <img src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky-header-link-logo.svg" 
+                    alt="plaky logo" class="w-10 h-10">
+                <div>
+                    <p class="font-medium">Plaky</p>
+                    <p class="text-sm text-gray-500">Project and task management</p>
+                </div>
+            </div>
+        </a>
+            <a href="https://pumble.com" class="block p-2 hover:bg-gray-100">
+            <div class="flex items-center space-x-3">
+                <img src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/pumble-header-link-logo.svg" 
+                    alt="pumble logo" class="w-10 h-10">
+                <div>
+                    <p class="font-medium">Pumble</p>
+                    <p class="text-sm text-gray-500">Team communication and collaboration</p>
+                </div>
+            </div>
+        </a>
+            <a href="https://clockify.me" class="block p-2 hover:bg-gray-100">
+            <div class="flex items-center space-x-3">
+                <img src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/clockify-header-link-logo.svg" 
+                    alt="clockify logo" class="w-10 h-10">
+                <div>
+                    <p class="font-medium">Clockify</p>
+                    <p class="text-sm text-gray-500">Time and cost tracking</p>
+                </div>
+            </div>
+        </a>
+        </div>
+    <div class="p-2 text-sm text-gray-500 border-t flex justify-between items-center">
+        <p>Powered by</p>
+        <a target="_blank" href="https://cake.com/" class="flex items-center space-x-2 hover:text-blue-500">
+            <img src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/cake-header-link-logo.svg" alt="CAKE.com™ logo" class="w-16 h-6">
+        </a>
+    </div>
+</div>
+                </div>
+
+                <a class="font-medium text-dark " href="https://plaky.com/learn/">
+                    HOME
+                </a>
+            </div>
+
+            <!-- Center Section: Categories -->
+            <div class="hidden lg:flex items-center">
+                <ul id="menu-main-menu" class="flex"><li class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item pt-2 px-2 lg:px-6"><a href="https://plaky.com/learn/project-management/" class="text-dark block">Project Management</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item pt-2 px-2 lg:px-6"><a href="https://plaky.com/learn/plaky/" class="text-dark block">Resources</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item pt-2 px-2 lg:px-6"><a href="https://plaky.com/learn/work-tools-and-templates/" class="text-dark block">Work Tools and Templates</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item pt-2 px-2 lg:px-6"><a href="https://plaky.com/learn/glossary/" class="text-dark block">Glossary</a></li>
+</ul>            </div>
+
+            <!-- Right Section: Sign Up Button -->
+            <div class="flex items-center space-x-4">
+                <a href="https://app.plaky.com/register" class="lg:inline-block px-4 py-2 bg-primary text-white rounded-md hover:bg-secondary hover:text-white ">Sign up</a>
+                <!-- Hamburger Menu for Mobile -->
+                <button class="lg:hidden flex items-center px-2 py-1 border rounded focus:outline-none" id="mobile-menu-toggle" aria-label="Mobile Menu Toggle">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div class="hidden lg:hidden bg-white border-t" id="mobile-menu">
+            <div class="px-4 py-4">
+                <ul id="menu-main-menu-1" class="space-y-2"><li class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item pt-2 px-2 lg:px-6"><a href="https://plaky.com/learn/project-management/" class="text-dark block">Project Management</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item pt-2 px-2 lg:px-6"><a href="https://plaky.com/learn/plaky/" class="text-dark block">Resources</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item pt-2 px-2 lg:px-6"><a href="https://plaky.com/learn/work-tools-and-templates/" class="text-dark block">Work Tools and Templates</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item pt-2 px-2 lg:px-6"><a href="https://plaky.com/learn/glossary/" class="text-dark block">Glossary</a></li>
+</ul>            </div>
+        </div>
+    </header>
+
+<!-- Mobile menu toggle -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const menuToggle = document.getElementById("mobile-menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuToggle.addEventListener("click", function () {
+            mobileMenu.classList.toggle("hidden");
+        });
+    });
+</script>
+
+<!-- Logged in header style -->
+
+<main>
+
+
+<!-- Title, author & publishing info -->
+<section class="bg-accent px-4 pt-12 lg:px-0 lg:pt-[74px]">
+  <div class="flex justify-between">
+    <div
+      class="flex min-w-[45%] flex-col justify-center gap-y-5 pb-12 pt-12 lg:pb-4 lg:pl-[max(1rem,calc((100vw-1280px)/2))] lg:pr-12 lg:pt-4">
+      
+    <nav class="text-primary text-sm mb-1" aria-label="Breadcrumb">
+      <ul class="flex lg:items-center space-x-0.75 lg:space-x-2">
+
+        <li class="mb-0">
+          <a href="https://plaky.com/learn/" class="mb-0 underline">HOME</a>
+        </li>
+
+        <li class="separator mb-0 text-primary" aria-hidden="true">/</li>          <li class="uppercase mb-0">
+            <a class="underline" href="https://plaky.com/learn/project-management/">
+              Project Management Hub            </a>
+          </li>
+          <li class="separator mb-0 text-primary" aria-hidden="true">/</li>        
+      </ul>
+    </nav>
+          <h1 class="mb-3 text-balance text-4xl leading-tight">What Is Hybrid Project Management?</h1>
+
+            <div class="mb-3 flex flex-col gap-x-6 gap-y-4 md:flex-row md:items-center">
+
+        <div class="flex items-center gap-3">
+          <div class="bg-primary rounded-md p-1">
+            <img src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/calendar.svg" alt="">
+          </div>
+          <div class="post-date flex flex-col">
+                        <p class="text-xs">Published:</p>
+            <p class="text-sm">January 25, 2023</p>
+                      </div>
+        </div>
+
+        <div class="group relative flex items-center">
+          <div class="author-avatar mr-4 h-8 w-8 overflow-hidden rounded-md">
+            <img alt='' src='https://secure.gravatar.com/avatar/c3a4ed86379ca68081385961972d172414cf80a10227819d8feebfa6d3389da9?s=96&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/c3a4ed86379ca68081385961972d172414cf80a10227819d8feebfa6d3389da9?s=192&#038;d=mm&#038;r=g 2x' class='avatar avatar-96 photo' height='96' width='96' decoding='async'/>            <div
+              class="bottom-[45px] w-[500px] text-dark pointer-events-none absolute -left-12 z-50 mb-2 hidden rounded-lg bg-white p-6 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 md:invisible md:block">
+              With 7 years of writing experience on topics related to productivity, organization, communication, and management, Jelena currently contributes to long-term marketing efforts for B2B SaaS. She has spent the last 4+ years covering simplified project management.              <div
+                class="pointer-events-none invisible absolute -bottom-2 left-14 z-50 h-2 w-5 bg-white opacity-0 transition-all duration-200 [clip-path:polygon(0%_0%,100%_0%,50%_100%)] group-hover:visible group-hover:opacity-100">
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col">
+                        <p class="text-xs">Written by:</p>
+                        <a href="https://plaky.com/learn/author/jelena-samolovac/" class="text-dark hover:text-primary">
+              <div class="text-sm">
+                Jelena Samolovac              </div>
+            </a>
+          </div>
+        </div>
+        
+    </div>
+    
+  </div>
+
+  <div class="aspect-2/1 min-h-100 hidden w-full min-w-[55%] self-center lg:flex">
+    
+    <img class="h-full w-full shrink-0 object-cover" src="https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-project-management-social.png" alt="">
+
+  </div>
+  </div>
+</section>
+
+<section class="container mx-auto my-12 lg:flex justify-between gap-5 px-2">
+    <!-- Post content  -->
+    <article class="max-w-screen-lg post-content text-dark leading-normal lg:pr-10">
+        
+<p class="translation-block wp-block-paragraph">The word hybrid refers to something created by combining two different elements.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">In nature, a hybrid is created by combining two different species or types of animals and plants into a completely new variety such as the brilliantly named zorse — an offspring of a zebra and a horse.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">In <a href="https://plaky.com/learn/project-management/what-is-project-management/" target="_blank" rel="noreferrer noopener">project management</a>, a hybrid is a custom approach created by combining predictive (Waterfall) and adaptive (Agile) methodologies to varying degrees to create a version that best suits each unique <a href="https://plaky.com/blog/project-management-workflow/" target="_blank" rel="noreferrer noopener">project workflow</a>.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">This blog post will further elaborate on:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">Different types of hybrid methodologies,</li>
+
+
+
+<li class="translation-block">Differences between adaptive, predictive, and hybrid methodologies,</li>
+
+
+
+<li class="translation-block">How and when to use a hybrid approach, and</li>
+
+
+
+<li class="translation-block">The advantages and disadvantages of hybrid project management, along with some examples and tips on how to implement it in your organization.</li>
+</ul>
+
+
+
+<h2 id="what-is-hybrid-project-management" class="wp-block-heading translation-block">What is hybrid project management?</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">Hybrid project management refers to any combination of the aptly named adaptive approaches and the more traditional, predictive approaches. Or, as it’s described in the <a href="https://www.goodreads.com/book/show/58474625-a-guide-to-the-project-management-body-of-knowledge-pmbok-guide-sev?from_search=true&amp;from_srp=true&amp;qid=sLSGFWySDO&amp;rank=1" target="_blank" rel="noreferrer noopener">PMBOK® Guide (7th edition)</a>, “<em>a combination of two or more agile and nonagile elements, having a nonagile end result.</em>”</p>
+
+
+
+<p class="translation-block wp-block-paragraph">However, rather than imagining it as a combination of two entirely opposing approaches, think of it more in terms of a spectrum.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Say you have a blob of yellow and blue paint, and you start gradually mixing them together.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">You can add a dot of yellow to the blue, a dot of blue to the yellow, or even mix them up completely. What you get will always be green but in slightly different shades — it’s the same with the hybrid approach.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img fetchpriority="high" decoding="async" width="1200" height="758" src="https://plaky.com/learn/wp-content/uploads/2023/01/Development-approaches-min.png" alt="Predictive vs adaptive vs hybrid approaches" class="wp-image-10158" srcset="https://plaky.com/learn/wp-content/uploads/2023/01/Development-approaches-min.png 1200w, https://plaky.com/learn/wp-content/uploads/2023/01/Development-approaches-min-300x190.png 300w, https://plaky.com/learn/wp-content/uploads/2023/01/Development-approaches-min-1024x647.png 1024w, https://plaky.com/learn/wp-content/uploads/2023/01/Development-approaches-min-768x485.png 768w, https://plaky.com/learn/wp-content/uploads/2023/01/Development-approaches-min-18x12.png 18w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-element-caption">Predictive vs. adaptive vs. hybrid approaches</figcaption></figure>
+</div>
+
+
+<p class="translation-block wp-block-paragraph">As described by PMI, the process of mixing and adapting elements of different predictive and adaptive approaches is called <em>tailoring.</em>&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Since it’s impossible to use a single methodology for all projects to equal effect, project managers use tailoring to craft a hybrid approach that will best fit their current project.</p>
+
+
+
+<h3 id="hybrid-project-management-vs-blended-project-management" class="wp-block-heading translation-block">Hybrid project management vs. blended project management</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">Note that hybrid project management is often confused with <em>blended</em> project management.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">The difference between them is that:&nbsp;</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">Hybrid combines two distinct methodologies, while&nbsp;</li>
+
+
+
+<li class="translation-block">Blended approach combines two frameworks within the same methodology.</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">For example, a mix of Waterfall and Agile methodologies would create a hybrid approach, while a mix of two different Agile frameworks make a blended project management approach such as <a href="https://plaky.com/learn/project-management/scrumban-project-management/" target="_blank" rel="noreferrer noopener">Scrumban</a>, which is created by combining elements of <a href="https://plaky.com/learn/project-management/scrum-project-management/" target="_blank" rel="noreferrer noopener">Scrum</a> and <a href="https://plaky.com/learn/project-management/kanban-project-management/" target="_blank" rel="noreferrer noopener">Kanban</a>.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">To illustrate this in a more approachable way, we can once again make use of our zorse analogy.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">A zorse is an offspring of a zebra and a horse — a new <em>hybrid</em> species that’s neither a zebra nor a horse. On the other hand, a Morab is a horse you get when you cross a Morgan and an Arabian Horse. While it’s a completely new blended breed, a Morab is still a horse.</p>
+
+
+
+<h2 id="hybrid-vs-agile-vs-waterfall-project-management" class="wp-block-heading translation-block">Hybrid vs. Agile vs. Waterfall project management</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">Notice that we’ve been using the terms <a href="https://forbes.ge/blogs/predictive-vs-adaptive-project-management/" target="_blank" rel="noreferrer noopener"><em>adaptive</em> and <em>predictive</em></a> so far, instead of the more popular Agile and Waterfall, to refer to these approaches. This is because the latter is not entirely correct.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">That said, from this point onward, we will refer to these approaches as Agile and Waterfall for the sake of simplicity. But, we’ll also do our best to explain the difference between the 2 confusing naming conventions.</p>
+
+
+
+<h3 id="what-is-agile-adaptive-project-management" class="wp-block-heading translation-block">What is Agile (adaptive) project management?</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">Adaptive project management is an approach that structures work in an incremental, iterative, or Agile (both incremental and iterative) way.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">An adaptive approach is used in projects that don’t have well-defined requirements and clear <a href="https://plaky.com/learn/project-management/scope-in-project-management/" target="_blank" rel="noreferrer noopener">project scope</a>. Instead, the work is performed in short bursts often called sprints. The scope is determined separately for each sprint and in close collaboration with the client.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Because written standards can’t agree on a unified naming system, and the term “Agile” is good enough to cover the general characteristics of adaptive approaches, adaptive project management has gradually become synonymous with Agile and encompasses the following frameworks:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">Scrum,</li>
+
+
+
+<li class="translation-block">Kanban,</li>
+
+
+
+<li class="translation-block">Crystal,</li>
+
+
+
+<li class="translation-block">Extreme Programming (XP),</li>
+
+
+
+<li class="translation-block">Future-Driven Development (FDD), and</li>
+
+
+
+<li class="translation-block">Dynamic Systems Development Method (DSDM), to name a few.</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">In conclusion, adaptive and Agile are, for all intents and purposes, one and the same.</p>
+
+
+
+<div class="wp-block-group pro-tip"><div class="wp-block-group__inner-container is-layout-constrained wp-block-group-is-layout-constrained">
+<p class="translation-block wp-block-paragraph">💡 <strong>Plaky Pro Tip</strong></p>
+
+
+
+<p class="translation-block wp-block-paragraph">For a more in-depth explanation of Agile project management, take a look at the guide below.</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block"><a href="https://plaky.com/learn/project-management/agile-project-management/" target="_blank" rel="noreferrer noopener">What Is Agile Project Management?</a></li>
+
+
+
+<li class="translation-block"><a href="https://plaky.com/blog/agile-meetings/" target="_blank" rel="noreferrer noopener">Agile Meetings: What They Are and Tips on Managing Them</a></li>
+</ul>
+</div></div>
+
+
+
+<h3 id="what-is-waterfall-predictive-project-management" class="wp-block-heading translation-block">What is Waterfall (predictive) project management?</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">Predictive, traditional, or Waterfall project management is an approach used in projects that have a clearly defined scope and a clear vision in mind. It puts emphasis on detailed planning and preparing for any number of project risks that might pop up.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">In other words, predictive approaches are characterized by:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">Detailed upfront planning,</li>
+
+
+
+<li class="translation-block">Work structured in phases,&nbsp;</li>
+
+
+
+<li class="translation-block">Strict monitoring and control, and</li>
+
+
+
+<li class="translation-block">High level of <a href="https://plaky.com/learn/project-management/project-governance/" target="_blank" rel="noreferrer noopener">project governance</a>.</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">Any approach with these characteristics is considered a predictive approach. This includes methodologies like:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block"><a href="https://plaky.com/learn/project-management/prince2-methodology/" data-type="URL" data-id="https://plaky.com/learn/project-management/prince2-methodology/" target="_blank" rel="noreferrer noopener">PRINCE2</a>,</li>
+
+
+
+<li class="translation-block">Stage-Gate, and&nbsp;</li>
+
+
+
+<li class="translation-block">V-model.</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">That said, due to the unfortunate lack of universal naming conventions in project management, some people refer to predictive approaches as Waterfall, which can get confusing.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">However, Agile and Waterfall are the 2 approaches that most people are familiar with, and they manage to encapsulate the characteristics of both adaptive and predictive approaches well enough.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">This is why we chose to continue using these 2 terms throughout the rest of this guide, but still decided to explain all of this due to some of the more complex examples of hybrid methodologies you’ll find below.&nbsp;</p>
+
+
+
+<div class="wp-block-group pro-tip"><div class="wp-block-group__inner-container is-layout-constrained wp-block-group-is-layout-constrained">
+<p class="translation-block wp-block-paragraph">💡 <strong>Plaky Pro Tip</strong></p>
+
+
+
+<p class="translation-block wp-block-paragraph">Learn about Waterfall in more detail at the link below.</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block"><a href="https://plaky.com/learn/project-management/waterfall-project-management/" target="_blank" rel="noreferrer noopener">What Is Waterfall Project Management?</a></li>
+</ul>
+</div></div>
+
+
+
+<h3 id="waterfall-agile-hybrid-cheatsheet" class="wp-block-heading translation-block">Waterfall — Agile — Hybrid cheatsheet</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">After having covered all three approaches, you should now have an idea of what exactly a hybrid project management approach is —<strong> an approach that combines detailed upfront planning and documentation with iterative, incremental, and highly-flexible work that focuses on collaboration and customer satisfaction</strong>.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">But, just in case there are still some uncertainties that need to be cleared up, we’ve prepared a&nbsp; table comparison of these three approaches.</p>
+
+
+
+<figure class="wp-block-table responsive"><table><thead><tr><th class="has-text-align-left" data-align="left"><strong>Category</strong></th><th class="has-text-align-left" data-align="left"><strong>Waterfall</strong></th><th class="has-text-align-left" data-align="left"><strong>Agile</strong></th><th class="has-text-align-left" data-align="left"><strong>Hybrid</strong></th></tr></thead><tbody><tr><td class="has-text-align-left" data-align="left">Project type</td><td class="has-text-align-left" data-align="left">Mostly large projects with clear and fixed requirements and a strict deadline, e.g. construction, manufacturing, engineering, but also software development and design, if the projects allow it.</td><td class="has-text-align-left" data-align="left">Smaller, flexible projects, with unclear or changing requirements, e.g. IT, software development, creative and design projects, etc.&nbsp;</td><td class="has-text-align-left" data-align="left">Adaptable to any type of project.</td></tr><tr><td class="has-text-align-left" data-align="left">Planning</td><td class="has-text-align-left" data-align="left">Detailed planning before the execution begins. The entire project is planned from beginning to end.</td><td class="has-text-align-left" data-align="left">A high-level plan at the beginning of the project, followed by more detailed planning before every iteration (Sprint).</td><td class="has-text-align-left" data-align="left">Depends on the project and the type of hybrid approach. Usually, planning is done according to the Waterfall model, but with room left for changes.</td></tr><tr><td class="has-text-align-left" data-align="left">Change</td><td class="has-text-align-left" data-align="left">Changes are unwelcome and difficult to implement.</td><td class="has-text-align-left" data-align="left">Changes are expected and part of the process.</td><td class="has-text-align-left" data-align="left">Changes can be dealt with using Agile tactics.</td></tr><tr><td class="has-text-align-left" data-align="left">Scope</td><td class="has-text-align-left" data-align="left">Total work is decomposed into smaller tasks within the <a href="https://plaky.com/learn/project-management/work-breakdown-structure-in-project-management/" target="_blank" rel="noreferrer noopener">Work Breakdown Structure (WBS)</a>.</td><td class="has-text-align-left" data-align="left">A complete list of tasks is kept in the <a href="https://plaky.com/blog/product-backlog/" target="_blank" rel="noreferrer noopener">Product Backlog</a>. An iteration backlog is created separately for each iteration.</td><td class="has-text-align-left" data-align="left">Work is usually structured in phases. Within the phases, the work is structured in Sprints. This may vary depending on the type of hybrid approach.</td></tr><tr><td class="has-text-align-left" data-align="left">Budget</td><td class="has-text-align-left" data-align="left">Budget is fixed and agreed upon at the beginning of the project.</td><td class="has-text-align-left" data-align="left">Budget is relatively flexible.</td><td class="has-text-align-left" data-align="left">A total budget estimate is provided at the beginning, but some flexibility is allowed within each project phase.</td></tr><tr><td class="has-text-align-left" data-align="left">Documentation</td><td class="has-text-align-left" data-align="left">Detailed.</td><td class="has-text-align-left" data-align="left">Sporadic.</td><td class="has-text-align-left" data-align="left">Usually detailed.</td></tr><tr><td class="has-text-align-left" data-align="left">Roles</td><td class="has-text-align-left" data-align="left">Project manager leads the project team.</td><td class="has-text-align-left" data-align="left">Sometimes there is a project manager. Usually, projects are led by the Product Owner and Scrum Master, with mostly self-governing teams.</td><td class="has-text-align-left" data-align="left">There is always a project manager. Their role is supplemented by that of the Product Owner, Scrum Master, or another agile role, depending on the type of Agile framework chosen for the hybrid approach.</td></tr><tr><td class="has-text-align-left" data-align="left">Communication with stakeholders</td><td class="has-text-align-left" data-align="left">Limited to update meetings.&nbsp;</td><td class="has-text-align-left" data-align="left">Constant communication and collaboration. Feedback is essential.&nbsp;</td><td class="has-text-align-left" data-align="left">Communication and collaboration are valued and implemented, usually at the end of phases.</td></tr></tbody></table></figure>
+
+
+
+<div style="height:20px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<h2 id="5-types-of-hybrid-project-management-methodologies" class="wp-block-heading translation-block">5 types of hybrid project management methodologies</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">As we’ve already explained, the term hybrid project management may refer to any approach that’s neither fully Agile nor entirely Waterfall. This means that, in theory, the number of unique hybrid approaches could be endless.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">However, in their <a href="https://www.sciencesphere.org/ijispm/archive/ijispm-100203.pdf" target="_blank" rel="noreferrer noopener">systematic review of literature</a> on hybrid project management, Reiff and Schlegel noticed 4 distinct hybrid methodologies that stood out:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">Water-Scrum-Fall,</li>
+
+
+
+<li class="translation-block">Waterfall-Agile,</li>
+
+
+
+<li class="translation-block">Hybrid V-model, and</li>
+
+
+
+<li class="translation-block">Agile-Stage-Gate (Scrum-Stage-Gate).</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">Additionally, there’s a very common fifth hybrid project management approach — the parallel approach — that we’ll also discuss in this section.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">
+<div class="banner banner-dark plaky-gradient-features">
+    <div class="banner-text lg:pr-[6rem]">
+        <h2 class="translation-block text-2xl !mb-4">Free project management software</h2>
+        <p class="translation-block !text-sm">Digitalize the workflow of your project management methodology using Plaky.</p>
+
+        <div class="banner-buttons d-flex space-x-4 translation-block">
+            <a class="rounded-md px-6 py-2 bg-white" href="https://app.plaky.com/signup" target="_blank">Sign up</a>
+
+                            <a class="button-2" href="https://plaky.com" target="_blank">Learn more</a>
+                    </div>
+    </div>
+
+    <div class="banner-image banner-image-middle ">
+        <picture>
+            <source srcset="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/banners/features@2x.png 2x" alt="Illustration"  media="(min-width: 1022px)" />
+            <img decoding="async" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/banners/features.png"  alt="Illustration" />
+        </picture>
+    </div>
+</div>
+    </p>
+
+
+
+<h3 id="type-1-water-scrum-fall" class="wp-block-heading translation-block">Type #1: Water-Scrum-Fall</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">As the name suggests, the Water-Scrum-Fall methodology is a combination of Waterfall and Scrum.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">First suggested by Dave West in 2011, as the <a href="https://www.verheulconsultants.nl/water-scrum-fall_Forrester.pdf" target="_blank" rel="noreferrer noopener">reality of Agile in most organizations</a>, Water-Scrum-Fall describes a methodology where the project begins and ends with Waterfall, while the iterative Scrum is used in the execution phase.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">In other words, the entire requirements gathering and planning processes, including detailed documentation, are done using Waterfall.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">This is followed by the execution phase where the product is created in iterative Sprints until the final deliverable is complete.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">The project ends with the implementation and testing phases once again performed using strict Waterfall processes.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img decoding="async" width="1200" height="628" src="https://plaky.com/learn/wp-content/uploads/2023/01/Water-Scrum-Fall-hybrid-approach-min.png" alt="Water-Scrum-Fall hybrid approach" class="wp-image-10159" srcset="https://plaky.com/learn/wp-content/uploads/2023/01/Water-Scrum-Fall-hybrid-approach-min.png 1200w, https://plaky.com/learn/wp-content/uploads/2023/01/Water-Scrum-Fall-hybrid-approach-min-300x157.png 300w, https://plaky.com/learn/wp-content/uploads/2023/01/Water-Scrum-Fall-hybrid-approach-min-1024x536.png 1024w, https://plaky.com/learn/wp-content/uploads/2023/01/Water-Scrum-Fall-hybrid-approach-min-768x402.png 768w, https://plaky.com/learn/wp-content/uploads/2023/01/Water-Scrum-Fall-hybrid-approach-min-18x9.png 18w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-element-caption">Water-Scrum-Fall hybrid approach</figcaption></figure>
+</div>
+
+
+<p class="translation-block wp-block-paragraph">Since the methodology uses Scrum as part of its process, there are two additions to the project team — the <em>Scrum Master</em> and <em>Product Owner </em>who make sure that development goes smoothly.</p>
+
+
+
+<h3 id="type-2-waterfall-agile" class="wp-block-heading translation-block">Type #2: Waterfall-Agile</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">The Waterfall-Agile hybrid methodology is similar to the Water-Scrum-Fall in that it begins with Waterfall-type planning and then flows into the execution phase that is done using an agile approach.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">The main difference is that, in Waterfall-Agile, the implementation and testing phases are also performed in an agile manner.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">More simply put, all the planning is done using strict Waterfall processes, while the rest of the project is performed using an agile approach — typically Scrum.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img decoding="async" width="1200" height="628" src="https://plaky.com/learn/wp-content/uploads/2023/01/Waterfall-Agile-hybrid-approach-min.png" alt="Waterfall-Agile hybrid approach" class="wp-image-10160" srcset="https://plaky.com/learn/wp-content/uploads/2023/01/Waterfall-Agile-hybrid-approach-min.png 1200w, https://plaky.com/learn/wp-content/uploads/2023/01/Waterfall-Agile-hybrid-approach-min-300x157.png 300w, https://plaky.com/learn/wp-content/uploads/2023/01/Waterfall-Agile-hybrid-approach-min-1024x536.png 1024w, https://plaky.com/learn/wp-content/uploads/2023/01/Waterfall-Agile-hybrid-approach-min-768x402.png 768w, https://plaky.com/learn/wp-content/uploads/2023/01/Waterfall-Agile-hybrid-approach-min-18x9.png 18w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-element-caption">Waterfall-Agile hybrid approach</figcaption></figure>
+</div>
+
+
+<p class="translation-block wp-block-paragraph">An interesting thing about Waterfall-Agile is that there is no strict line that defines when Waterfall ends and Agile begins — this is left up to the project manager.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">When it comes to the <a href="https://plaky.com/learn/project-management/project-roles/" target="_blank" rel="noreferrer noopener">project roles</a>, the main decision-maker in the Waterfall part of the project is still a <a href="https://plaky.com/learn/project-management/what-project-managers-do/" target="_blank" rel="noreferrer noopener">project manager</a>. The other necessary roles within the agile part are taken up by various team members throughout the project.</p>
+
+
+
+<h3 id="type-3-hybrid-v-model" class="wp-block-heading translation-block">Type #3: Hybrid V-model</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">Like the Water-Scrum-Fall, the Hybrid V-model begins and ends with a traditional approach, with agile (usually Scrum) once again being used for development. <strong>The difference is that this hybrid uses the <a rel="noreferrer noopener" href="https://www.projectsmart.co.uk/lifecycle-and-methodology/the-v-model-as-applicable-today-in-it-as-it-has-always-been.php" target="_blank">V-model</a> methodology instead of Waterfall</strong>.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Interestingly enough, the V-model is a traditional approach that was created for software development. Just like Waterfall, it structures work in phases, but it encourages feedback and collaboration and allows returning to the previous phase.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">The name of the V-model is derived from its V-shaped structure where the left-hand side is dedicated to requirements gathering and planning, and the right-hand side to testing.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Each of the defined requirements on the left slope must have a corresponding testing task on the right slope to ensure all requirements have been implemented and checked.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img decoding="async" width="1200" height="630" src="https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-V-model-approach-min.png" alt="Hybrid V-model approach" class="wp-image-10163" srcset="https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-V-model-approach-min.png 1200w, https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-V-model-approach-min-300x158.png 300w, https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-V-model-approach-min-1024x538.png 1024w, https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-V-model-approach-min-768x403.png 768w, https://plaky.com/learn/wp-content/uploads/2023/01/Hybrid-V-model-approach-min-18x9.png 18w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-element-caption">Hybrid V-model approach</figcaption></figure>
+</div>
+
+
+<p class="translation-block wp-block-paragraph">In the hybrid version, the traditional V-model practices are applied only:&nbsp;</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">At the beginning (requirements gathering and planning) and&nbsp;</li>
+
+
+
+<li class="translation-block">At the end of the project (integration and system testing).</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">The development phase that lies at the bottom of the V diagram is performed using Scrum and incorporates testing in each iteration instead of waiting for the coding to be complete before tests can begin.</p>
+
+
+
+<h3 id="type-4-agile-stage-gate-scrum-stage-gate" class="wp-block-heading translation-block">Type #4: Agile-Stage-Gate (Scrum-Stage-Gate)</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">The <a href="https://www.researchgate.net/publication/303144920_Agile-Stage-Gate_Hybrids" target="_blank" rel="noreferrer noopener">Agile-Stage-Gate</a> hybrid is a combination of the basic Stage-Gate principles and Agile practices. Most often, the Agile framework combined with Stage-Gate is Scrum.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Stage-Gate is a basic system of project stages or phases and metaphorical gates the team needs to go through to mark a stage finished and proceed to the next one.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">As its creator, Dr Robert Cooper, explains, the main idea of <a rel="noreferrer noopener" href="https://www.youtube.com/watch?v=FNlja0mplDI" target="_blank">Stage-Gate</a> is that the project manager plans and collects money on a per-stage basis. In other words, each stage is treated like a separate mini-project as a way of mitigating risks.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">The Agile-Stage-Gate hybrid adds flexibility to the more traditionally structured Stage-Gate approach by incorporating a string of Sprints into each stage. The goal is to:&nbsp;</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">Collaborate with users,&nbsp;</li>
+
+
+
+<li class="translation-block">Provide them with something tangible as soon as possible, and&nbsp;</li>
+
+
+
+<li class="translation-block">Improve on it throughout the stage.</li>
+</ul>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img decoding="async" width="1200" height="657" src="https://plaky.com/learn/wp-content/uploads/2023/01/Agile-Stage-Gate-hybrid-approach-1.png" alt="Agile-Stage-Gate hybrid approach" class="wp-image-10162" srcset="https://plaky.com/learn/wp-content/uploads/2023/01/Agile-Stage-Gate-hybrid-approach-1.png 1200w, https://plaky.com/learn/wp-content/uploads/2023/01/Agile-Stage-Gate-hybrid-approach-1-300x164.png 300w, https://plaky.com/learn/wp-content/uploads/2023/01/Agile-Stage-Gate-hybrid-approach-1-1024x561.png 1024w, https://plaky.com/learn/wp-content/uploads/2023/01/Agile-Stage-Gate-hybrid-approach-1-768x420.png 768w, https://plaky.com/learn/wp-content/uploads/2023/01/Agile-Stage-Gate-hybrid-approach-1-18x10.png 18w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-element-caption">Agile-Stage-Gate hybrid approach</figcaption></figure>
+</div>
+
+
+<h3 id="type-5-parallel-approach" class="wp-block-heading translation-block">Type #5: Parallel approach</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">Parallel approach is not an approach described in the abovementioned literature review, but it’s one of the very common uses of hybrid project management. Namely, it’s possible to use Agile and Waterfall alongside one another.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Take the creation of a new smartphone, for example.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">The project requires the teams to create both software and hardware to get a finished product. In this case, it’s very common for software development teams to use an Agile approach, and the hardware development team to use a Waterfall approach — all while working on the same project and under the same project manager.</p>
+
+
+
+<h2 id="when-to-use-hybrid-project-management" class="wp-block-heading translation-block">When to use hybrid project management</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">Hybrid project management has become quite the buzzword in the PM community in recent years, and for good reason — it’s a great way to circumvent many of the risks that come with rigidly sticking to only one approach.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">However, this doesn’t mean it will work for everyone. Instead, according to the previously mentioned paper by Reiff and Schlegel, the hybrid approach is best suited for:&nbsp;</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">Extremely large organizations,</li>
+
+
+
+<li class="translation-block">Large cross-functional teams,</li>
+
+
+
+<li class="translation-block">Large and complex projects,</li>
+
+
+
+<li class="translation-block">Uncertain and risky projects,</li>
+
+
+
+<li class="translation-block">Heavyweight innovation projects, and</li>
+
+
+
+<li class="translation-block">Software development projects.</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">While hybrid project management <em>can</em> be used in small and medium-scale companies and projects, this often isn’t necessary since straightforward methodologies get the job done.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Small companies that mainly deal with standardized projects that follow a clear pattern and have clearly defined requirements most likely use some type of a traditional approach and it probably works well. To suddenly switch things up just because all the cool kids do it would only cause unnecessary chaos.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">The same goes for smaller, fully Agile teams whose project success heavily relies on their ability to cater to their demanding clients.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">That said, due to its adaptable nature, hybrid project management can be used in any company or project, regardless of its size or complexity. Whether the challenge of implementing it is worth it is a whole different discussion.&nbsp;</p>
+
+
+
+<h2 id="how-to-craft-your-perfect-hybrid-approach" class="wp-block-heading translation-block">How to craft your perfect hybrid approach</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">Say you’ve weighed your options and decided that a hybrid approach would be the ideal solution for your project. However, you’re not sure which methodologies to combine and how to structure the ratio of Agile to traditional elements.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">In this case, you can ask yourself some <a href="https://onlinepmcourses.com/hybrid-project-management/" target="_blank" rel="noreferrer noopener">basic questions</a> about the project that should help you reach a decision.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">First off, it would be wise to take a look at the external factors that influence the project. It’s only after you’ve gotten the basics out of the way that you can move on to asking questions about the nature of the project itself, to paint a clearer picture of what your hybrid project approach should look like.</p>
+
+
+
+<h3 id="step-1-analyze-the-external-project-circumstances" class="wp-block-heading translation-block">Step #1: Analyze the external project circumstances</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">First of all, you should take a look at your own experience in project management and that of the people close to the project. Here are some questions you can ask yourself:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block"><strong>Which methodologies are you familiar with? </strong>— Transitioning to a hybrid model is not easy, especially if it’s your first time using one or both of the methodologies you’re combining. So, make sure you’re proficient in the methodologies you plan to combine.</li>
+
+
+
+<li class="translation-block"><strong>What methodologies is your team familiar with?</strong> — Similarly, you should be aware of the skills and experience of the people on your team. If it would take longer to educate the team and make them get used to new processes than to finish the entire project, the transition might not be worth the effort.</li>
+
+
+
+<li class="translation-block"><strong>Which methodologies are your </strong><a href="https://plaky.com/learn/project-management/stakeholder-in-project-management/" target="_blank" rel="noreferrer noopener"><strong>stakeholders</strong></a><strong> willing to accept?</strong> — Your projects depend a great deal on your key stakeholders. If your executive management, client, or project sponsor are not willing to dive into uncertainty with you, it will be difficult to make the hybrid approach work.</li>
+
+
+
+<li class="translation-block"><strong>Are your </strong><a href="https://plaky.com/learn/project-management/project-management-skills/" target="_blank" rel="noreferrer noopener"><strong>project management skills</strong></a><strong> up to par? </strong>— Can you handle not only leading a project, but also introducing new concepts and processes and getting everyone motivated and on board with the new way of doing things? Another thing to consider is that you ought to have superb planning skills to be able to switch methodologies from project to project and still keep the quality from dipping.</li>
+</ul>
+
+
+
+<h3 id="step-2-analyze-the-project" class="wp-block-heading translation-block">Step #2: Analyze the project</h3>
+
+
+
+<p class="translation-block wp-block-paragraph">Asking the questions from <em>step 1</em> should already drastically narrow down your choices. Next, it’s time to take a look at the project itself.</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block"><strong>What is the type of project you’re working on?</strong> — Different kinds of projects in different industries lend themselves better to different approaches. While hybrid project management can function in virtually any environment, understanding the project and its strengths and weaknesses will help you pick the right elements to construct your unique approach.</li>
+
+
+
+<li class="translation-block"><strong>How clear are the </strong><a href="https://plaky.com/blog/requirements-gathering-techniques/" target="_blank" rel="noreferrer noopener"><strong>project requirements</strong></a><strong> and the final goal?</strong> — A project with its goal, budget, and deadline set in stone will lean toward Waterfall, while more flexible requirements and constraints will work better with a more Agile approach with only a little bit of Waterfall thrown into the mix.</li>
+
+
+
+<li class="translation-block"><strong>Will your team members work on one or more projects at once? </strong>— If your team members will be stretched across several projects, consider that all of those projects might use different approaches. Adding another one into the mix without considering their current workflow might only cause confusion and negatively affect their performance.</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">—</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Once you answer all of the questions above, you should have a clearer understanding of what your hybrid approach should look like. The answer could be one of the 5 types of hybrid methodologies described earlier in this guide, or it could be your own unique approach.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Regardless of what it is, you should further discuss the details of its implementation with your project team. Since they are the ones who will be doing all the work, they will be able to tell you with more certainty whether things will or will not work the way you envisioned them.</p>
+
+
+
+<h2 id="how-to-implement-a-hybrid-approach-in-your-organization" class="wp-block-heading translation-block">How to implement a hybrid approach in your organization</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">After you’ve drawn up the strategy with your team, <a href="https://wellingtone.co.uk/hybrid-project-management-from-frameworks-to-whatever-works/" target="_blank" rel="noreferrer noopener">Wellingtone</a> suggests you follow these steps next to implement it in your organization:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block"><strong>Define roles and responsibilities</strong> — since roles and responsibilities are going to change after combining approaches, it’s best that you clarify them at the very beginning to avoid confusion once the project is already underway.</li>
+
+
+
+<li class="translation-block"><strong>Create capabilities</strong> — all team members should have at least a basic understanding of the methodologies they will be using. But, why settle for basic understanding when you can train your team to recognize the best processes to use according to the type of project they’re working on.</li>
+
+
+
+<li class="translation-block"><strong>Do a trial run</strong> — be at peace with the fact that you’ll never get it right the first time. So, it’s always better to start small — try it, see what works, what doesn’t, fix it, then try again.</li>
+
+
+
+<li class="translation-block"><strong>Find your champions</strong> — Wellingtone describes champions as people within the organization who have the power to change people’s mindset. The idea is to adapt the entire company culture to the new approach and, for that, you need people who are willing to support you and encourage a new and more flexible way of thinking.</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">
+<div class="banner banner-light plaky-gradient-templates">
+    <div class="banner-text lg:pr-[6rem]">
+        <h2 class="translation-block text-2xl !mb-4">Free project management software</h2>
+        <p class="translation-block !text-sm">Manage projects using a hybrid approach with Plaky.</p>
+
+        <div class="banner-buttons d-flex space-x-4 translation-block">
+            <a class="rounded-md px-6 py-2 bg-white" href="https://app.plaky.com/signup" target="_blank">Sign up</a>
+
+                            <a class="button-2" href="https://plaky.com/apps" target="_blank">Download</a>
+                    </div>
+    </div>
+
+    <div class="banner-image banner-image-middle ">
+        <picture>
+            <source srcset="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/banners/templates@2x.png 2x" alt="Illustration"  media="(min-width: 1022px)" />
+            <img decoding="async" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/banners/templates.png"  alt="Illustration" />
+        </picture>
+    </div>
+</div>
+    </p>
+
+
+
+<h2 id="hybrid-project-management-example" class="wp-block-heading translation-block">Hybrid project management example</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">Theory is all well and good, but how does hybrid project management actually work in practice?</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Here’s an <a href="https://www.apm.org.uk/blog/how-ella-s-kitchen-grows-using-hybrid/" target="_blank" rel="noreferrer noopener">example of a hybrid approach</a> in action in an organic baby food company called Ella’s kitchen.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Ella’s kitchen was a disorganized mess without any formal project management processes in place.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Ellen Jarret, the new program manager who was hired to set things in order, decided that hybrid project management was the right choice for the company.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">In her interview with APM, she said: “<em>We run the team, tolerances and change requests in a PRINCE2-type way, but everything isn’t set in stone at the beginning, because things change so much at every stage.</em>”</p>
+
+
+
+<p class="translation-block wp-block-paragraph">The company normally deals with two kinds of projects — product projects and internal projects.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Internal projects are normally led using a PRINCE2 methodology. The teams follow a highly structured process of going through predetermined phases, and the work is performed in order.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Product projects are run using a hybrid of PRINCE2 and Agile across 5 stage gates:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block">Business analysis,</li>
+
+
+
+<li class="translation-block">Gate document,</li>
+
+
+
+<li class="translation-block">In-house sample creation,</li>
+
+
+
+<li class="translation-block">Factory process, and</li>
+
+
+
+<li class="translation-block">Review of product.</li>
+</ul>
+
+
+
+<p class="translation-block wp-block-paragraph">Jarret further organized the company’s processes to better fit their new hybrid approach by introducing the teams to <a href="https://plaky.com/project-tracking-software" target="_blank" rel="noreferrer noopener">project tracking software</a>.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Where the company used to have 40 projects running at the same time and stretched over 60 people, and all their schedules, deadlines, tasks, and information stored in 40 different Excel files, they could now easily keep track of their tasks and progress on one platform.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img decoding="async" width="1200" height="979" src="https://plaky.com/learn/wp-content/uploads/2024/01/A-single-project-board-in-Plaky.png" alt="A single project board in Plaky" class="wp-image-5509" srcset="https://plaky.com/learn/wp-content/uploads/2024/01/A-single-project-board-in-Plaky.png 1200w, https://plaky.com/learn/wp-content/uploads/2024/01/A-single-project-board-in-Plaky-300x245.png 300w, https://plaky.com/learn/wp-content/uploads/2024/01/A-single-project-board-in-Plaky-1024x835.png 1024w, https://plaky.com/learn/wp-content/uploads/2024/01/A-single-project-board-in-Plaky-768x627.png 768w, https://plaky.com/learn/wp-content/uploads/2024/01/A-single-project-board-in-Plaky-15x12.png 15w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-element-caption">Tracking project progress in Plaky</figcaption></figure>
+</div>
+
+
+<h2 id="hybrid-project-management-benefits" class="wp-block-heading translation-block">Hybrid project management benefits</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">Hybrid project management has become rather popular lately.&nbsp;</p>
+
+
+
+<p class="translation-block wp-block-paragraph">In fact, a <a href="https://rebelsguidetopm.com/project-management-statistics/" target="_blank" rel="noreferrer noopener">2021 survey</a> of 220 project managers revealed that 60% of respondents use a hybrid approach to run their projects.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">Here are some of the reasons that make hybrid the most commonly used approach:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block"><strong>Adaptability</strong> — the hybrid approach allows project managers to tailor their systems and processes to fit any project like a glove. Hybrid project management also leads to better outcomes since its flexibility allows project managers to pivot and adapt ongoing projects according to their current status.</li>
+
+
+
+<li class="translation-block"><strong>Reduced project risk</strong> — being able to pick and choose the elements of Agile and Waterfall they wish to incorporate into their projects, project managers can strategically alter their methodology to exclude processes that carry the most risk, thereby minimizing the chances of <a href="https://plaky.com/blog/reasons-for-project-failure/" target="_blank" rel="noreferrer noopener">project failure</a>.</li>
+
+
+
+<li class="translation-block"><strong>Increased transparency and collaboration</strong> — in cases where Agile is introduced to a previously traditional <a href="https://plaky.com/blog/project-environment/" target="_blank" rel="noreferrer noopener">project environment</a>, it forces the project to become more transparent and incorporate more feedback and collaboration both with the stakeholders and within the project team.</li>
+
+
+
+<li class="translation-block"><strong>Increased creativity</strong> — two heads are better than one. More open communication in hybrid versus traditional environments improves problem-solving and creativity across the board.</li>
+
+
+
+<li class="translation-block"><strong>Boosted efficiency</strong> — thanks to the wide selection of tools available within hybrid approaches, it’s easier to find the right one for any given project. This often leads to finding better solutions to problems, lowering project costs, and completing tasks more quickly with better-quality outcomes.</li>
+
+
+
+<li class="translation-block"><strong>Increased motivation of project teams</strong> — in cases where projects introduce Scrum to an otherwise traditional environment and shed conventional project roles, team members gain a higher emotional stake in the project. The project becomes a shared responsibility of the team, which increases their motivation to perform well.</li>
+</ul>
+
+
+
+<h2 id="hybrid-project-management-challenges" class="wp-block-heading translation-block">Hybrid project management challenges</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">Hybrid may sound like the perfect approach, but it’s not without its challenges. Here are some examples of difficulties you may encounter when trying to switch to hybrid project management:</p>
+
+
+
+<ul class="wp-block-list">
+<li class="translation-block"><strong>It’s difficult to teach an old dog new tricks</strong> — not everyone is equally receptive to change. Changing a project management approach in an organization that has used one method for decades can be extremely challenging. Sometimes, this is because people find it difficult to get used to new ways, and sometimes, because they consciously resist it.</li>
+
+
+
+<li class="translation-block"><strong>Switching to a new approach takes time</strong> — as mentioned above, change is never easy. It takes dedication and willingness from all parties involved. Transitioning to hybrid project management also often requires a lot of trial and error, which takes quite a bit of <a href="https://plaky.com/blog/project-time-management/" target="_blank" rel="noreferrer noopener">time in project management</a>.</li>
+
+
+
+<li class="translation-block"><strong>Misplaced expectations from executive management</strong> — when uprooting the way the project management team functions in an organization, the stakeholders and executive management must be fully on board. If they’re insufficiently informed about the changes that are happening, they will have wrong expectations, which will create serious issues and misunderstandings during project development.</li>
+
+
+
+<li class="translation-block"><strong>Conflicts within the project team</strong> — adoption of Agile principles comes with increased communication and transparency. While this has its fair share of benefits, it also means that teams are encouraged to publicly share ideas and opinions — something that can easily lead to conflicts between team members if not managed properly.</li>
+</ul>
+
+
+
+<h2 id="conclusion-the-hybrid-approach-improves-project-flexibility" class="wp-block-heading translation-block">Conclusion: The hybrid approach improves project flexibility</h2>
+
+
+
+<p class="translation-block wp-block-paragraph">In an evolving market where fast output and innovation are highly valued, traditional project management approaches are slowly giving way to more adaptive methods. Mixing and merging with Agile frameworks, they create hybrid project management methodologies that are faster, stronger, and more flexible.</p>
+
+
+
+<p class="translation-block wp-block-paragraph">But, while using hybrid methodologies will likely have strong positive effects on organizations, making the transition to hybrid is not as easy as it seems. So, it’s best to double down on planning if you intend to switch to a hybrid model.</p>
+
+
+
+<p class="custom-btn translation-block wp-block-paragraph"><a href="https://app.plaky.com/signup" target="_blank" rel="noreferrer noopener">Get started with Plaky</a></p>
+
+
+
+<p class="has-background translation-block wp-block-paragraph" style="background-color:#e5f6fe">📖 Now that you&#8217;ve read all about hybrid project management, maybe it&#8217;s time to delve deeper into project management terminology — explore our <a href="https://plaky.com/learn/glossary/" target="_blank" rel="noreferrer noopener">Project Management Glossary of Terms</a>.</p>
+
+        <button type="button" class="fixed bottom-5 right-10 z-20 rounded-md text-white bg-primary py-2 px-3 transition-opacity" id="btn-back-to-top" aria-label="Back to Top Button">
+            <span>Back to top</span>
+        </button>
+        <span class="text-lg text-black font-bold">How we reviewed this post:</span>
+        <span class="text-base block mb-6">Our writers & editors monitor the posts and update them when new information becomes available, to keep them fresh and relevant.</span>
+    </article>
+
+    <div class="sidebar lg:sticky lg:top-36 self-start hidden lg:block">
+        <div class="text-medium pr-4">
+            <!-- Table of Contents  -->
+            <div>
+                <p class="pb-4 text-[14px] font-semibold">IN THIS ARTICLE</p>
+                <ul class="max-h-[400px] overflow-y-auto no-scrollbar">
+                    <li class="mb-0"><a href="#what-is-hybrid-project-management" class="text-[14px] toc-link hover:text-primary">What is hybrid project management?</a></li><li class="mb-0"><a href="#hybrid-project-management-vs-blended-project-management" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Hybrid project management vs. blended project management</a></li><li class="mb-0"><a href="#hybrid-vs-agile-vs-waterfall-project-management" class="text-[14px] toc-link hover:text-primary">Hybrid vs. Agile vs. Waterfall project management</a></li><li class="mb-0"><a href="#what-is-agile-adaptive-project-management" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">What is Agile (adaptive) project management?</a></li><li class="mb-0"><a href="#what-is-waterfall-predictive-project-management" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">What is Waterfall (predictive) project management?</a></li><li class="mb-0"><a href="#waterfall-agile-hybrid-cheatsheet" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Waterfall — Agile — Hybrid cheatsheet</a></li><li class="mb-0"><a href="#5-types-of-hybrid-project-management-methodologies" class="text-[14px] toc-link hover:text-primary">5 types of hybrid project management methodologies</a></li><li class="mb-0"><a href="#type-1-water-scrum-fall" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Type #1: Water-Scrum-Fall</a></li><li class="mb-0"><a href="#type-2-waterfall-agile" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Type #2: Waterfall-Agile</a></li><li class="mb-0"><a href="#type-3-hybrid-v-model" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Type #3: Hybrid V-model</a></li><li class="mb-0"><a href="#type-4-agile-stage-gate-scrum-stage-gate" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Type #4: Agile-Stage-Gate (Scrum-Stage-Gate)</a></li><li class="mb-0"><a href="#type-5-parallel-approach" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Type #5: Parallel approach</a></li><li class="mb-0"><a href="#when-to-use-hybrid-project-management" class="text-[14px] toc-link hover:text-primary">When to use hybrid project management</a></li><li class="mb-0"><a href="#how-to-craft-your-perfect-hybrid-approach" class="text-[14px] toc-link hover:text-primary">How to craft your perfect hybrid approach</a></li><li class="mb-0"><a href="#step-1-analyze-the-external-project-circumstances" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Step #1: Analyze the external project circumstances</a></li><li class="mb-0"><a href="#step-2-analyze-the-project" class="text-[14px] toc-link hover:text-primary block pl-2 !text-[13px] toc-link hover:text-primary invisible max-h-0">Step #2: Analyze the project</a></li><li class="mb-0"><a href="#how-to-implement-a-hybrid-approach-in-your-organization" class="text-[14px] toc-link hover:text-primary">How to implement a hybrid approach in your organization</a></li><li class="mb-0"><a href="#hybrid-project-management-example" class="text-[14px] toc-link hover:text-primary">Hybrid project management example</a></li><li class="mb-0"><a href="#hybrid-project-management-benefits" class="text-[14px] toc-link hover:text-primary">Hybrid project management benefits</a></li><li class="mb-0"><a href="#hybrid-project-management-challenges" class="text-[14px] toc-link hover:text-primary">Hybrid project management challenges</a></li><li class="mb-0"><a href="#conclusion-the-hybrid-approach-improves-project-flexibility" class="text-[14px] toc-link hover:text-primary">Conclusion: The hybrid approach improves project flexibility</a></li>                 </ul>
+            </div>
+            <!-- Sidebar CTA     -->
+            
+        
+        </div>
+        <div class="rounded-md bg-accent py-4 px-6 text-center mt-8 translation-block">
+            <p class="font-semibold text-[14px] mb-3">What's on your to-do?</p>
+            <a class="uppercase text-[12px] bg-primary rounded-md block text-white py-3 px-3 font-semibold text-nowrap hover:text-medium hover:bg-primary-light" href="https://app.plaky.com/register">Start managing tasks <br> <span class="normal-case translation-block">with Plaky</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- Related posts  -->
+<section class="container mx-auto px-2">
+  <div class="rounded-md lg:rounded-3xl bg-accent my-16 py-10 lg:py-20">
+    <h2 class="text-center pb-8">Related articles</h2>
+    <div class="swiper related-posts-slider">
+        <div class="swiper-wrapper flex">
+                            <div class="swiper-slide px-2 lg:px-6 flex flex-col h-auto">
+                    <article class=" bg-white rounded-md lg:rounded-3xl py-4 px-8 h-full"> 
+                        <a href="https://plaky.com/learn/project-management/" class="uppercase text-light text-sm">Project Management Hub</a>                         <a href="https://plaky.com/learn/project-management/agile-statistics/">
+                            <h3 class="text-[20px] pb-3 text-dark hover:text-secondary">Agile Statistics: What the Recent Data Actually Shows</h3>
+                        </a>
+                        <div class="mb-8 text-medium"><p>Discover most relevant Agile statistics and explore the position of Agile in current business operations. </p>
+ </div>  
+
+                        <a href="https://plaky.com/learn/project-management/agile-statistics/"><p>Read more &#10230;</p></a>
+                    </article>
+                </div>
+                            <div class="swiper-slide px-2 lg:px-6 flex flex-col h-auto">
+                    <article class=" bg-white rounded-md lg:rounded-3xl py-4 px-8 h-full"> 
+                        <a href="https://plaky.com/learn/project-management/" class="uppercase text-light text-sm">Project Management Hub</a>                         <a href="https://plaky.com/learn/project-management/project-management-metrics/">
+                            <h3 class="text-[20px] pb-3 text-dark hover:text-secondary">Project Management Metrics: Tracking Project Progress</h3>
+                        </a>
+                        <div class="mb-8 text-medium"><p>Project management metrics help keep projects on track by measuring vital performance data. Find out which metrics are best for your projects.</p>
+ </div>  
+
+                        <a href="https://plaky.com/learn/project-management/project-management-metrics/"><p>Read more &#10230;</p></a>
+                    </article>
+                </div>
+                            <div class="swiper-slide px-2 lg:px-6 flex flex-col h-auto">
+                    <article class=" bg-white rounded-md lg:rounded-3xl py-4 px-8 h-full"> 
+                        <a href="https://plaky.com/learn/project-management/" class="uppercase text-light text-sm">Project Management Hub</a>                         <a href="https://plaky.com/learn/project-management/project-management-techniques/">
+                            <h3 class="text-[20px] pb-3 text-dark hover:text-secondary">10 Essential Project Management Techniques and How to Use Them</h3>
+                        </a>
+                        <div class="mb-8 text-medium"><p>10 Essential project management techniques for project managers: Work Breakdown Structure (WBS) · Scrum · Kanban · Project briefs</p>
+ </div>  
+
+                        <a href="https://plaky.com/learn/project-management/project-management-techniques/"><p>Read more &#10230;</p></a>
+                    </article>
+                </div>
+                            <div class="swiper-slide px-2 lg:px-6 flex flex-col h-auto">
+                    <article class=" bg-white rounded-md lg:rounded-3xl py-4 px-8 h-full"> 
+                        <a href="https://plaky.com/learn/project-management/" class="uppercase text-light text-sm">Project Management Hub</a>                         <a href="https://plaky.com/learn/project-management/project-network-diagram/">
+                            <h3 class="text-[20px] pb-3 text-dark hover:text-secondary">Project Network Diagram: What It Is &amp; How to Make It</h3>
+                        </a>
+                        <div class="mb-8 text-medium"><p>Project network diagrams are visual maps that managers use to depict project activities and their dependencies. Learn how to create one in our guide.</p>
+ </div>  
+
+                        <a href="https://plaky.com/learn/project-management/project-network-diagram/"><p>Read more &#10230;</p></a>
+                    </article>
+                </div>
+                            <div class="swiper-slide px-2 lg:px-6 flex flex-col h-auto">
+                    <article class=" bg-white rounded-md lg:rounded-3xl py-4 px-8 h-full"> 
+                        <a href="https://plaky.com/learn/project-management/" class="uppercase text-light text-sm">Project Management Hub</a>                         <a href="https://plaky.com/learn/project-management/raid-log/">
+                            <h3 class="text-[20px] pb-3 text-dark hover:text-secondary">What Is a RAID Log? Benefits, Examples &amp; Free Template</h3>
+                        </a>
+                        <div class="mb-8 text-medium"><p>A RAID log is a project management tool used to track and evaluate project risks, actions or assumptions, issues, and dependencies or decisions.</p>
+ </div>  
+
+                        <a href="https://plaky.com/learn/project-management/raid-log/"><p>Read more &#10230;</p></a>
+                    </article>
+                </div>
+                        
+        </div>
+        <!-- Swiper Navigation -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</div>
+</section>
+
+
+
+<section class="footer-banner container mx-auto">
+    
+<div class="banner banner-dark plaky-gradient-default">
+    <div class="banner-text lg:pr-[6rem]">
+        <h2 class="translation-block text-2xl !mb-4">Free project management software</h2>
+        <p class="translation-block !text-sm">Take control of your team's workload and achieve better project results with Plaky.</p>
+
+        <div class="banner-buttons d-flex space-x-4 translation-block">
+            <a class="rounded-md px-6 py-2 bg-white" href="https://app.plaky.com/signup" target="_blank">Sign up</a>
+
+                            <a class="button-2" href="https://plaky.com" target="_blank">Learn more</a>
+                    </div>
+    </div>
+
+    <div class="banner-image banner-image-right ">
+        <picture>
+            <source srcset="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/banners/default@2x.png 2x" alt="Illustration"  media="(min-width: 1022px)" />
+            <img src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky/banners/default.png"  alt="Illustration" />
+        </picture>
+    </div>
+</div>
+    </section>
+
+</main>
+
+
+<footer class="text-dark text-sm mt-12 px-2">
+  <section class="container mx-auto py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 border-b border-light">
+      <!-- Logo and CTA -->
+      <div class="col-span-1">
+        <div class="">
+          <a href="https://plaky.com/">
+            <img class="footer-logo mb-4" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/plaky-by-cake-logo.svg" alt="Plaky logo">
+          </a>
+          <p class="text-xs text-light mb-4">Free task and project management software for team collaboration</p>
+          <p><a href="https://plaky.com/help/contact/sales/" class="border-2 border-primary text-primary px-6 py-2 rounded-md">Book a demo</a></p>
+          <p class="mt-5 mb-2"><a class="text-medium" href="https://app.plaky.com/login" class="text-dark">Log in</a></p>
+          <p><a class="text-medium" href="https://app.plaky.com/signup" class="text-dark">Sign up</a></p>
+        </div>
+      </div>
+      <!-- Product, Plans, and Templates -->
+      <div class="col-span-1">
+        <div class="mb-8">
+          <p class="menu-main-item">Product</p>
+          <p><a href="https://plaky.com/" class="menu-sub-item">Overview</a></p>
+          <p><a href="https://plaky.com/apps" class="menu-sub-item">Apps</a></p>
+          <p><a href="https://plaky.com/help/whats-new/" class="menu-sub-item">Changelog</a></p>
+          <p><a href="https://plaky.com/roadmap" class="menu-sub-item">Roadmap</a></p>
+          <p><a href="https://docs.plaky.com/" class="menu-sub-item">API</a></p>
+        </div>
+        <div class="mb-8">
+          <p class="menu-main-item">Plans<p>
+          <p><a href="https://plaky.com/pricing#compare" class="menu-sub-item">Free</a></p>
+          <p><a href="https://plaky.com/pro-plan" class="menu-sub-item">Pro</a></p>
+          <p><a href="https://plaky.com/enterprise-plan" class="menu-sub-item">Enterprise</a></p>
+          <p class="menu-sub-item">
+            <a href="https://plaky.com/pricing" class="inline-flex items-center text-light text-xs mt-2">
+              See pricing &#10230;
+            </a>
+          </p>
+        </div>
+        <div class="mb-8">
+          <p class="menu-main-item">Templates<p>
+          <p><a href="https://plaky.com/templates/single-project" class="menu-sub-item">Single project</a></p>
+          <p><a href="https://plaky.com/templates/resource-planning" class="menu-sub-item">Resource planning</a></p>
+          <p><a href="https://plaky.com/templates/construction-schedule" class="menu-sub-item">Construction schedule</a></p>
+          <p><a href="https://plaky.com/templates/scrum-board" class="menu-sub-item">Scrum board</a></p>
+          <p class="menu-sub-item">
+            <a href="https://plaky.com/templates/" class="inline-flex items-center text-light text-xs mt-2">
+              See all templates &#10230;
+            </a>
+          </p>
+        </div>
+      </div>
+      <!-- Features and Use Cases -->
+      <div class="col-span-1">
+        <div class="mb-8">
+          <p class="menu-main-item">Features<p>
+          <p><a href="https://plaky.com/features/board" class="menu-sub-item">Boards</a></p>
+          <p><a href="https://plaky.com/features/items" class="menu-sub-item">Items</a></p>
+          <p><a href="https://plaky.com/features/fields" class="menu-sub-item">Fields</a></p>
+          <p><a href="https://plaky.com/features/notifications" class="menu-sub-item">Notifications</a></p>
+          <p><a href="https://plaky.com/features/activity-log" class="menu-sub-item">Activity</a></p>
+          <p><a href="https://plaky.com/features/space-permissions" class="menu-sub-item">Permissions</a></p>
+          <p class="menu-sub-item">
+            <a href="https://plaky.com/features/" class="inline-flex items-center text-light text-xs mt-2">
+              See all features &#10230;
+            </a>
+          </p>
+        </div>
+        <div class="mb-8">
+          <p class="menu-main-item">Use cases<p>
+          <p><a href="https://plaky.com/project-management-software" class="menu-sub-item">Project management</a></p>
+          <p><a href="https://plaky.com/development" class="menu-sub-item">Development</a></p>
+          <p><a href="https://plaky.com/plaky-for-marketing" class="menu-sub-item">Marketing</a></p>
+          <p><a href="https://plaky.com/sales" class="menu-sub-item">Sales</a></p>
+          <p><a href="https://plaky.com/crm" class="menu-sub-item">CRM</a></p>
+          <p><a href="https://plaky.com/hr" class="menu-sub-item">HR</a></p>
+          <p class="menu-sub-item">
+            <a href="https://plaky.com/software-uses" class="inline-flex items-center text-light text-xs mt-2">
+              More use cases &#10230;
+            </a>
+          </p>
+        </div>
+      </div>
+      <!-- Resources and Comparisons -->
+      <div class="col-span-1">
+        <div class="mb-8">
+          <p class="menu-main-item">Resources<p>
+          <p><a href="https://plaky.com/learn/" class="menu-sub-item">Knowledge hub</a></p>
+          <p><a href="https://plaky.com/learn/plaky/" class="menu-sub-item">Plaky guides</a></p>
+          <p><a href="https://plaky.com/learn/glossary/" class="menu-sub-item">Glossary</a></p>
+          <p><a href="https://plaky.com/tutorials" class="menu-sub-item">Tutorials</a></p>
+          <p><a href="https://plaky.com/blog/" class="menu-sub-item">Blog</a></p>
+          <p><a href="https://plaky.com/project-management-apps-savings-calculator" class="menu-sub-item">Plaky Savings Calculator</a></p>
+        </div>
+        <div class=" mb-8">
+          <p class="menu-main-item">Compare<p>
+          <p><a href="https://plaky.com/compare/monday-alternative" class="menu-sub-item">vs Monday</a></p>
+          <p><a href="https://plaky.com/compare/clickup-alternative" class="menu-sub-item">vs Clickup</a></p>
+          <p><a href="https://plaky.com/compare/asana-alternative" class="menu-sub-item">vs Asana</a></p>
+          <p><a href="https://plaky.com/compare/trello-alternative" class="menu-sub-item">vs Trello</a></p>
+          <p><a href="https://plaky.com/compare/notion-alternative" class="menu-sub-item">vs Notion</a></p>
+          <p><a href="https://plaky.com/compare/jira-alternative" class="menu-sub-item">vs Jira</a></p>
+            <a href="https://plaky.com/compare/" class="inline-flex items-center text-light text-xs mt-2">
+              More comparisons  &#10230;
+            </a>
+        </div>
+      </div>
+      <!-- Support and Social -->
+      <div class="col-span-1">
+        <div class="mb-8">
+          <p class="menu-main-item">Support<p>
+          <p><a href="https://plaky.com/help/" class="menu-sub-item">Help center</a></p>
+          <p><a href="https://plaky.com/help/contact/" class="menu-sub-item">Contact</a></p>
+          <p><a href="https://plaky.com/feedback" class="menu-sub-item">Feedback</a></p>
+          <p><a href="https://status.plaky.com/" class="menu-sub-item">System status</a></p>
+          <p><a href="tel:+1-844-647-0267" class="menu-sub-item">+1-844-647-0267</a></p>
+        </div>
+        <div class="mb-8">
+          <p class="menu-main-item">Download apps</p>
+            <div class="flex flex-col gap-y-2">
+                <a href="https://apps.apple.com/us/app/plaky/id1635144609">
+                    <img class="h-[40px]" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/ios.png" alt="">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.plaky.android">
+                    <img class="h-[40px]" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/google.png" alt="">
+                </a>
+            </div>
+        </div>
+        <div class="social-icons flex space-x-4 mb-8">
+          <a href="https://www.facebook.com/plaky" class="menu-sub-item" aria-label="CAKE.com Facebook Link">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="#828dab" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_3555_16859)">
+                <path d="M16.6737 5.204V7.72936H15.1716C14.623 7.72936 14.2532 7.84418 14.0621 8.07382C13.8711 8.30346 13.7753 8.64793 13.775 9.10721V10.9152H16.5778L16.205 13.747H13.775V21.0081H10.8478V13.747H8.4082V10.9152H10.8478V8.82971C10.8478 7.64364 11.1795 6.72364 11.8427 6.06971C12.5059 5.41578 13.3891 5.089 14.4923 5.08936C15.4298 5.08936 16.1573 5.12757 16.6737 5.204Z" fill="#828dab"></path>
+                </g>
+                <defs>
+                <clipPath id="clip0_3555_16859">
+                <rect width="9.64286" height="17.1429" fill="#828dab" transform="translate(7.5 4.28564)"></rect>
+                </clipPath>
+                </defs>
+            </svg>         
+          </a>
+            <!-- LINKEDIN -->
+            <a href="https://www.linkedin.com/company/plaky/" target="_blank" aria-label="CAKE.com LinkedIn Link">
+              <svg width="27" height="26" viewBox="0 0 27 26" fill="#828dab" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_3555_6091)">
+                <path d="M4.85693 6.18857C4.85693 5.63698 5.04999 5.18194 5.43608 4.82343C5.82218 4.4649 6.32412 4.28564 6.94188 4.28564C7.54861 4.28564 8.0395 4.46214 8.41457 4.81515C8.80067 5.17919 8.99372 5.65353 8.99372 6.23821C8.99372 6.76772 8.80619 7.20896 8.43112 7.56198C8.04502 7.92602 7.53757 8.10804 6.90878 8.10804H6.89223C6.2855 8.10804 5.79461 7.92602 5.41954 7.56198C5.04446 7.19794 4.85693 6.74013 4.85693 6.18857ZM5.07205 20.6673V9.61383H8.74552V20.6673H5.07205ZM10.7808 20.6673H14.4543V14.4952C14.4543 14.1091 14.4984 13.8113 14.5867 13.6017C14.7411 13.2266 14.9755 12.9095 15.2899 12.6502C15.6043 12.391 15.9987 12.2614 16.473 12.2614C17.7086 12.2614 18.3263 13.0942 18.3263 14.76V20.6673H21.9998V14.3298C21.9998 12.6971 21.6137 11.4588 20.8415 10.6149C20.0693 9.77103 19.0489 9.34907 17.7803 9.34907C16.3572 9.34907 15.2485 9.96132 14.4543 11.1858V11.2189H14.4377L14.4543 11.1858V9.61383H10.7808C10.8029 9.96683 10.8139 11.0645 10.8139 12.9067C10.8139 14.749 10.8029 17.3358 10.7808 20.6673Z" fill="#828dab"></path>
+                </g>
+                <defs>
+                <clipPath id="clip0_3555_6091">
+                <rect width="17.1429" height="16.3817" fill="#828dab" transform="translate(4.85693 4.28564)"></rect>
+                </clipPath>
+                </defs>
+                </svg>
+            </a>
+            <!-- TWITTER / X -->
+            <a href="https://x.com/i/flow/login?redirect_after_login=%2FPlakyCom" target="_blank" aria-label="CAKE.com X Link">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.85547 4.28564L11.6858 13.3928L4.85547 21.4285H6.56975L12.4894 14.4642L17.7126 21.4285H21.1412L14.3108 12.3214L21.1412 4.28564H19.4269L13.5073 11.2499L8.28404 4.28564H4.85547ZM6.56975 5.14279H7.85547L19.4269 20.5714H18.1412L6.56975 5.14279Z" fill="#828dab"></path>
+                </svg>
+            </a>
+            <!-- YOUTUBE -->
+            <a href="https://www.youtube.com/c/PlakyCom" target="_blank" aria-label="CAKE.com YouTube Link">
+              <svg width="27" height="26" viewBox="0 0 27 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.6272 6.42936H13.7219C14.6032 6.43204 19.0659 6.46418 20.2687 6.78741C20.6325 6.88609 20.964 7.07856 21.23 7.34557C21.4961 7.61258 21.6874 7.94477 21.7848 8.30892C21.8937 8.71609 21.9696 9.2554 22.0205 9.81168L22.0312 9.92329L22.0554 10.2019L22.0643 10.3126C22.1117 11.0108 22.1379 11.7102 22.1429 12.41V12.4904C22.1374 13.2269 22.1082 13.963 22.0554 14.6976L22.0464 14.8102L22.0375 14.9209C21.9839 15.5343 21.9036 16.1433 21.7848 16.5906C21.6877 16.9549 21.4966 17.2873 21.2304 17.5543C20.9643 17.8214 20.6326 18.0138 20.2687 18.1121C19.0257 18.4461 14.3023 18.4693 13.6469 18.4711H13.4951C13.1647 18.4711 11.795 18.4648 10.3592 18.4157L10.1771 18.4086L10.0833 18.405L9.90025 18.3969L9.71721 18.3898C8.52786 18.3371 7.39566 18.2523 6.87331 18.1112C6.50949 18.0129 6.17792 17.8206 5.91182 17.5537C5.64572 17.2868 5.45444 16.9547 5.35716 16.5906C5.23841 16.1442 5.15894 15.5343 5.10536 14.9209L5.09643 14.8093L5.0875 14.6976C5.03475 13.9717 5.00557 13.2442 5 12.5163V12.3841C5.00268 12.1538 5.01071 11.3573 5.06875 10.4787L5.07679 10.3689L5.07947 10.3126L5.0884 10.2019L5.11161 9.9224L5.12233 9.81168C5.17412 9.2554 5.25001 8.71519 5.35805 8.30892C5.45528 7.94455 5.64662 7.61215 5.9129 7.34509C6.17917 7.07803 6.51101 6.88571 6.8751 6.78741C7.39745 6.64812 8.52965 6.5624 9.719 6.50883L9.90115 6.50169L10.0851 6.49543L10.1779 6.49186L10.361 6.48472C11.3807 6.45168 12.4004 6.43382 13.421 6.43025H13.6281V6.42847L13.6272 6.42936ZM11.8575 9.86704V15.0298L16.3122 12.4493L11.8575 9.86704Z" fill="#828dab"></path>
+                </svg>
+            </a>
+            <!-- INSTAGRAM -->
+            <a href="https://www.instagram.com/plaky.app/" target="_blank" aria-label="CAKE.com Instagram Link">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_3555_6098)">
+                <path d="M13.0445 16.2181C14.9365 16.2181 16.4703 14.6843 16.4703 12.7923C16.4703 10.9003 14.9365 9.36646 13.0445 9.36646C11.1525 9.36646 9.61865 10.9003 9.61865 12.7923C9.61865 14.6843 11.1525 16.2181 13.0445 16.2181Z" fill="#828dab"></path>
+                <path d="M9.74254 4.78613C7.0954 4.78613 4.93994 6.94159 4.93994 9.58873V16.1251C4.93994 18.7722 7.0954 20.9276 9.74254 20.9276H16.3451C18.9923 20.9276 21.1476 18.7724 21.1476 16.1251V9.58873C21.1476 6.94159 18.9924 4.78613 16.3451 4.78613H9.74254ZM9.74254 6.33925H16.3451C18.1588 6.33925 19.5945 7.77522 19.5945 9.58873V16.1251C19.5945 17.9387 18.1588 19.3744 16.3451 19.3744H9.74254C7.9289 19.3744 6.49306 17.9387 6.49306 16.1251V9.58873C6.49306 7.77509 7.92903 6.33925 9.74254 6.33925Z" fill="#828dab"></path>
+                <path d="M17.4059 9.55697C17.9435 9.55697 18.3792 9.12121 18.3792 8.58366C18.3792 8.04612 17.9435 7.61035 17.4059 7.61035C16.8684 7.61035 16.4326 8.04612 16.4326 8.58366C16.4326 9.12121 16.8684 9.55697 17.4059 9.55697Z" fill="#828dab"></path>
+                </g>
+                <defs>
+                <clipPath id="clip0_3555_6098">
+                <rect width="17.1429" height="17.1429" fill="#828dab" transform="translate(4.57129 4.28564)"></rect>
+                </clipPath>
+                </defs>
+                </svg>
+            </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 border-b border-light pb-12">
+    <div class="col-lg-3  col-md-6 col-12">
+        <div class="">
+          <a href="https://cake.com/" target="_blank" aria-label="CAKE.com Link"><img class="h-4 mb-4" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/cake-header-link-logo.svg" alt=""></a>
+          <p class="text-light">Productivity software suite</p>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-12 ">
+        <div class="">
+          <p class="font-humansans mb-8 text-lg font-semibold">Our other products</p>
+          <a href="https://pumble.com/" target="_blank" class="flex gap-2 items-center pb-3">
+            <img class="h-6" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/pumble-header-link-logo.svg" alt="">
+            <p class="link-light">Team Communication</p>
+          </a>
+          <a href="https://clockify.me/" target="_blank" class="flex gap-2 items-center">
+            <img class="h-6"  src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/clockify-header-link-logo.svg" alt="">
+            <p class="link-light">Time Tracking</p>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="">
+          <p class="font-humansans mb-5 text-lg font-semibold">Platform<p>
+          <p class="leading-8 pb-2"><a class="link-light" href="https://cake.com/suite" target="_blank">Suite</a></p>
+          <p class="leading-8 pb-2"><a class="link-light" href="https://cake.com/bundle" target="_blank">Bundle</a></p>
+          <p class="leading-8 pb-2"><a class="link-light" href="https://marketplace.cake.com/" target="_blank">Marketplace</a></p>
+          <p class="leading-8 pb-2"><a class="link-light" href="https://cake.com/updates/" target="_blank">Updates</a></p>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="">
+          <p class="font-humansans text-lg font-semibold mb-5">Company<p>
+          <p class="leading-8 pb-2"><a class="link-light" href="https://cake.com/about" target="_blank">About us</a></p>
+          <p class="leading-8 pb-2"><a class="link-light" href="https://cake.com/careers" target="_blank">Careers</a></p>
+          <p class="leading-8 pb-2"><a class="link-light" href="https://cake.com/affiliate" target="_blank">Affiliate</a></p>
+          <p class="leading-8 pb-2"><a class="link-light" href="https://brand.cake.com/" target="_blank">Brand</a></p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-4 col-12">
+        <div class=" flex gap-3">
+          <a href="https://cake.com/security" aria-label="CAKE.com Security Page Link"><img class="w-14" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/iso.svg" alt=""></a>
+          <a href="https://cake.com/security" aria-label="CAKE.com Security Page Link"><img class="w-14" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/soc2.svg" alt=""></a>
+          <a href="https://cake.com/security" aria-label="CAKE.com Security Page Link"><img class="w-14" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/images/gdpr.svg" alt=""></a>
+        </div>
+        <div class="mt-5">
+          <div class="trp_language_switcher_shortcode">
+<div class="trp-language-switcher trp-language-switcher-container" data-no-translation >
+    <div class="trp-ls-shortcode-current-language">
+        <a href="#" class="trp-ls-shortcode-disabled-language trp-ls-disabled-language" title="English" onclick="event.preventDefault()">
+			 English		</a>
+    </div>
+    <div class="trp-ls-shortcode-language">
+                <a href="#" class="trp-ls-shortcode-disabled-language trp-ls-disabled-language"  title="English" onclick="event.preventDefault()">
+			 English		</a>
+                    <a href="https://plaky.com/learn/es/project-management/hybrid-project-management/" title="Spanish">
+             Spanish        </a>
+
+            <a href="https://plaky.com/learn/pt/project-management/hybrid-project-management/" title="Portuguese">
+             Portuguese        </a>
+
+        </div>
+    <script type="application/javascript">
+        // need to have the same with set from JS on both divs. Otherwise it can push stuff around in HTML
+        var trp_ls_shortcodes = document.querySelectorAll('.trp_language_switcher_shortcode .trp-language-switcher');
+        if ( trp_ls_shortcodes.length > 0) {
+            // get the last language switcher added
+            var trp_el = trp_ls_shortcodes[trp_ls_shortcodes.length - 1];
+
+            var trp_shortcode_language_item = trp_el.querySelector( '.trp-ls-shortcode-language' )
+            // set width
+            var trp_ls_shortcode_width                                               = trp_shortcode_language_item.offsetWidth + 16;
+            trp_shortcode_language_item.style.width                                  = trp_ls_shortcode_width + 'px';
+            trp_el.querySelector( '.trp-ls-shortcode-current-language' ).style.width = trp_ls_shortcode_width + 'px';
+
+            // We're putting this on display: none after we have its width.
+            trp_shortcode_language_item.style.display = 'none';
+        }
+    </script>
+</div>
+</div>        </div>
+      </div>
+    </div>
+    <div class="lg:flex copyright justify-between pt-6 pb-3 text-light">
+      <div class="mb-5 lg:mb-0">
+        <p>© Plaky 2026 by CAKE.com Inc.</p>
+      </div>
+
+      <div class="flex gap-3">
+        <p><a class="link-light" href="https://cake.com/cookies" target="_blank">Cookies</a></p>
+        <p><a class="link-light" href="https://cake.com/terms" target="_blank">Terms</a></p>
+        <p><a class="link-light" href="https://cake.com/privacy" target="_blank">Privacy</a></p>
+        <p><a class="link-light" href="https://cake.com/security" target="_blank">Security</a></p>
+        <p><a class="link-light" href="https://plaky.com/sitemap">Sitemap</a></p>
+      </div>
+
+    </div>
+</div>
+  </section>
+</footer>
+
+</div><!-- /#wrapper -->
+<template id="tp-language" data-tp-language="en_US"></template>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var images = document.querySelectorAll('.wp-block-image > img');
+
+    images.forEach(function(img) {
+      var parentElement = img.parentElement.parentElement;
+      let attSrc = img.src;
+      
+          });
+});
+</script>
+
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/learn/*"},{"not":{"href_matches":["/learn/wp-*.php","/learn/wp-admin/*","/learn/wp-content/uploads/*","/learn/wp-content/*","/learn/wp-content/plugins/*","/learn/wp-content/themes/cake-learn/*","/learn/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="theme-scripts-js-extra">
+var site_config = {"env":"production","ajax_url":"https://plaky.com/learn/wp-admin/admin-ajax.php","nonce":"b151ad5bee"};
+//# sourceURL=theme-scripts-js-extra
+</script>
+<script id="theme-scripts-js" src="https://plaky.com/learn/wp-content/themes/cake-learn/dist/js/main.js"></script>
+<script id="toc-script-js" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/js/toc.js?ver=7.1.5"></script>
+<script id="back-to-top-btn-script-js" src="https://plaky.com/learn/wp-content/themes/cake-learn/src/js/back-to-top-btn.js?ver=7.1.5"></script>
+			<script type="text/javascript" id="wpsp-script-frontend"></script>
+			</body>
+
+</html>

@@ -113,6 +113,15 @@ function h3(text) {
   return new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 240, after: 120 }, keepNext: true,
     children: [new TextRun({ text, font: FONT, bold: true, size: 24 })] });
 }
+// credit: small italic source line placed under a table taken from a source
+function credit(str) {
+  return new Paragraph({ style: "FigureCredit", alignment: AlignmentType.CENTER, spacing: { before: 0, after: 300, line: 240 }, children: runs(str) });
+}
+// h4: run-in source heading inside Chapter 2 (bold italic, not in the table of contents)
+function h4(text) {
+  return new Paragraph({ spacing: { before: 200, after: 80 }, keepNext: true,
+    children: [new TextRun({ text, font: FONT, bold: true, italics: true, size: 24 })] });
+}
 function bullets(items, o = {}) {
   return items.map(t => new Paragraph({
     numbering: { reference: "bullets", level: o.level || 0 },
@@ -236,5 +245,5 @@ function formula(children, name, where) {
   return out;
 }
 
-module.exports = { S, REFMAP, FIGDIR, appendix, runs, p, lead, chapter, h2, h3, bullets, numbered, materials, figure, table, L, Cn,
+module.exports = { S, REFMAP, FIGDIR, appendix, runs, p, lead, chapter, h2, h3, h4, credit, bullets, numbered, materials, figure, table, L, Cn,
   mr, msub, msup, mfrac, msum, mrad, formula, FONT, TEXT_W };
