@@ -23,10 +23,13 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--bg); }
-body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+html, body { background: #FFFFFF; }
+body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "calt" 0; }
 
-#fig { position: relative; background: var(--bg); overflow: hidden; }
+/* frame: 1.75px ink border and a soft drop shadow so the figure stands off the white page */
+#frame { display: inline-block; padding: 12px 24px 26px 12px; background: #FFFFFF; }
+#fig { position: relative; background: var(--bg); overflow: hidden; border: 1.75px solid var(--ink);
+  border-radius: 10px; box-shadow: 7px 8px 14px rgba(0, 0, 0, .26); }
 
 /* raised group panel (neumorphic) */
 .panel { position: absolute; border-radius: 22px; background: var(--bg);
@@ -71,3 +74,7 @@ svg.wires path.dash { stroke-dasharray: 7 5; }
 svg.wires path.thick { stroke-width: 4; }
 svg.wires circle.dot { fill: var(--ink); }
 .node.top { justify-content: flex-start; padding-top: 18px; }
+.legend { position: absolute; display: flex; gap: 22px; align-items: center; font-size: 15px; font-weight: 600; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; }
+.h-title { position: absolute; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-size: 30px; }

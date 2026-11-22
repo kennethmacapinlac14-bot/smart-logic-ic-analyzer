@@ -49,6 +49,7 @@
     render() {
       const fig = document.getElementById("fig");
       fig.style.width = C.w + "px"; fig.style.height = C.h + "px";
+      if (!document.getElementById("frame")) { const fr = document.createElement("div"); fr.id = "frame"; fig.parentNode.insertBefore(fr, fig); fr.appendChild(fig); }
       for (const [kind, o] of C.items) {
         if (kind === "panel") {
           const e = $("div", "panel" + (o.inset ? " inset" : ""));

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Isometric View of the Proposed Analyzer with Dimensions</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script>
+<style>
+#iso { position: absolute; left: 0; top: 0; overflow: visible; }
+#iso .o { stroke: #111; stroke-width: 2.5; stroke-linejoin: miter; }
+#iso .thin { stroke: #111; stroke-width: 1.6; fill: none; }
+#iso .card { stroke: #111; stroke-width: 1.6; }
+#iso .dim { stroke: #111; stroke-width: 2; fill: none; }
+#iso text { font-family: Inter, sans-serif; font-weight: 700; font-size: 19px; fill: #111; }
+#iso text.call { font-weight: 600; font-size: 17px; }
+</style></head>
+<body><div id="fig"></div>
+<script>
+// Proposed enclosure, millimeters. Display board size from Waveshare (192.96 x 110.76mm).
+const W = 280, D = 150, H = 60, k = 2.3, c = Math.cos(Math.PI / 6), s = 0.5, ox = 430, oy = 150;
+const P = (x, y, z) => [ox + (x - y) * c * k, oy + (x + y) * s * k - z * k];
+const pts = a => a.map(q => P(...q).map(v => v.toFixed(1)).join(",")).join(" ");
+const poly = (a, fill, cls = "o") => `<polygon class="${cls}" points="${pts(a)}" fill="${fill}"/>`;
+const line = (a, b, cls = "dim") => { const [x1, y1] = P(...a), [x2, y2] = P(...b); return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; };
+const rectTop = (x0, y0, x1, y1, z, fill, cls) => poly([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], fill, cls);
+let g = "";
+// body: top, front (y = D), right (x = W)
+g += poly([[0, 0, H], [W, 0, H], [W, D, H], [0, D, H]], "#F6F2E9");
+g += poly([[0, D, 0], [W, D, 0], [W, D, H], [0, D, H]], "#E3DED2");
+g += poly([[W, 0, 0], [W, D, 0], [W, D, H], [W, 0, H]], "#D2CBBC");
+// display: bezel and screen with a few interface cards
+g += rectTop(12, 20, 205, 131, H, "#1C1C21");
+g += rectTop(20, 27, 197, 124, H, "#8DBBFF");
+g += rectTop(30, 36, 100, 70, H, "#FFFDF7", "card");
+g += rectTop(110, 36, 187, 70, H, "#82E3B8", "card");
+g += rectTop(30, 80, 187, 112, H, "#FF9EC4", "card");
+// ZIF socket with lever
+g += rectTop(226, 38, 254, 98, H, "#FFD84D");
+g += rectTop(231, 46, 249, 90, H, "#FFFDF7", "card");
+g += rectTop(257, 40, 263, 96, H, "#111");
+// right face: DC input, power switch, USB-C
+const ell = (y, z, r, fill) => { const [cx, cy] = P(W, y, z); return `<ellipse class="o" cx="${cx}" cy="${cy}" rx="${r * k * 0.62}" ry="${r * k}" transform="rotate(-30 ${cx} ${cy})" fill="${fill}"/>`; };
+g += ell(35, 32, 6, "#111");
+g += poly([[W, 62, 24], [W, 82, 24], [W, 82, 40], [W, 62, 40]], "#FF7A7A");
+g += poly([[W, 108, 28], [W, 124, 28], [W, 124, 35], [W, 108, 35]], "#111");
+// dimension lines
+const off = 22;
+g += line([0, D, 0], [0, D + off + 6, 0], "thin") + line([W, D, 0], [W, D + off + 6, 0], "thin") + line([0, D + off, 0], [W, D + off, 0]);
+g += line([W, 0, 0], [W + off + 6, 0, 0], "thin") + line([W + off, 0, 0], [W + off, D, 0]);
+g += line([0, D, 0], [-off - 6, D, 0], "thin") + line([0, D, H], [-off - 6, D, H], "thin") + line([-off, D, 0], [-off, D, H]);
+const lab = (p, txt, ang) => { const [x, y] = P(...p); return `<text x="${x}" y="${y}" text-anchor="middle" transform="rotate(${ang} ${x} ${y})">${txt}</text>`; };
+g += lab([W / 2, D + off + 10, 0], "280mm", 30) + lab([W + off + 10, D / 2, 0], "150mm", -30) + lab([-off - 7, D, H / 2], "60mm", -90);
+// arrowheads on dimension lines
+const tick = (a) => { const [x, y] = P(...a); return `<circle cx="${x}" cy="${y}" r="4" fill="#111"/>`; };
+g += tick([0, D + off, 0]) + tick([W, D + off, 0]) + tick([W + off, 0, 0]) + tick([W + off, D, 0]) + tick([-off, D, 0]) + tick([-off, D, H]);
+// callouts: angular leaders (vertical then horizontal) to labels
+const call = (p, lx, ly, txt, anchor = "start") => {
+  const [x, y] = P(...p); if (ly == null) ly = y;
+  return `<circle cx="${x}" cy="${y}" r="4.5" fill="#111"/><polyline class="thin" points="${x},${y} ${x},${ly} ${lx},${ly}"/>` +
+    `<text class="call" x="${anchor === "start" ? lx + 8 : lx - 8}" y="${ly + 6}" text-anchor="${anchor}">${txt}</text>`;
+};
+g += call([108, 75, H], 300, 70, "7-inch 1024x600 touchscreen", "end");
+g += call([240, 68, H + 2], 960, 105, "16-pin ZIF socket");
+g += call([W, 35, 32], 1010, null, "12.6V DC input");
+g += call([W, 72, 32], 1010, null, "power switch");
+g += call([W, 116, 31], 1010, null, "USB-C data port");
+FIG.init(1200, 700).render();
+document.getElementById("fig").insertAdjacentHTML("beforeend", `<svg id="iso" width="1200" height="700">${g}</svg>`);
+</script></body></html>

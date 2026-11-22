@@ -39,7 +39,7 @@ def main(names):
         for f in pages:
             page.goto(f"http://127.0.0.1:{port}/figures/html/{f.name}")
             page.wait_for_function("window.FIG_READY === true", timeout=15000)
-            page.locator("#fig").screenshot(path=str(PNG / (f.stem + ".png")))
+            page.locator("#frame").screenshot(path=str(PNG / (f.stem + ".png")))
             print("rendered", f.stem)
         browser.close()
     srv.shutdown()

@@ -24,6 +24,5 @@ FIG.init(1200, 820)
   .wire({ from: "lvl:b", to: "zif:l", both: true, label: "P1–P7, P9–P15", at: [240, 690] })
   .wire({ from: "zif:t", to: "meas:b", label: "pin voltages" })
   .wire({ from: "pwr:b", to: "zif:r", label: "VCC to pin 15 or 16", at: [960, 690] })
-  .text({ x: 800, y: 760, html: "+3V3 for logic comes from the Pico's regulator." })
   .render();
 </script></body></html>

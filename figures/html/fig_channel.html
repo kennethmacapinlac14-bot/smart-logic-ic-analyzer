@@ -18,6 +18,5 @@ FIG.init(1200, 430)
   .wire({ from: "mux:l", to: "div:r" })
   .wire({ from: "div:l", to: "adc:r", label: "ADC_A0", at: [345, 290] })
   .wire({ from: "adc:t", to: "pico:b", label: "I2C" })
-  .text({ x: 790, y: 380, html: "Repeated for 14 lines. Pin 8 is GND; pin 15 or 16 is VCC." })
   .render();
 </script></body></html>

@@ -2,6 +2,27 @@
 const fs = require("fs");
 const path = require("path");
 const FIGDIR = path.join(__dirname, "..", "figures", "png") + path.sep;
+const PHOTODIR = path.join(__dirname, "..", "figures", "photos");
+// A photo saved as figures/photos/<id>.png or .jpg replaces the drawn figure figures/png/<id>.png
+// (component drawings are figures/png/comp_<id>.png and use the same <id> without "comp_").
+function pickImage(file) {
+  const id = path.basename(file).replace(/\.png$/, "").replace(/^comp_/, "");
+  for (const ext of [".png", ".jpg", ".jpeg"]) {
+    const p = path.join(PHOTODIR, id + ext);
+    if (fs.existsSync(p)) return p;
+  }
+  return file;
+}
+function imageSize(buf) {
+  if (buf[0] === 0x89) return [buf.readUInt32BE(16), buf.readUInt32BE(20), "png"];
+  let i = 2; // JPEG: walk markers to the frame header
+  while (i < buf.length) {
+    const m = buf[i + 1], len = buf.readUInt16BE(i + 2);
+    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5), "jpg"];
+    i += 2 + len;
+  }
+  throw new Error("unknown image size");
+}
 const d = require("docx");
 const {
   Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle,
@@ -130,20 +151,21 @@ function capRuns(label, title, italicTitle = false) {
   return [new TextRun({ text: `${label}: `, bold: true, italics: true, font: FONT, size: 24 }),
     ...runs(title, { italics: italicTitle, size: 24 })];
 }
-function figure(file, widthIn, title) {
+function figure(file, widthIn, title, credit) {
   S.fig++;
   const label = `Figure ${S.chapter}.${S.fig}`;
   S.figs.push({ label, title });
-  const buf = fs.readFileSync(file);
-  // PNG size
-  const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+  const buf = fs.readFileSync(pickImage(file));
+  const [w, h, type] = imageSize(buf);
   const wpx = widthIn * 96, hpx = Math.round(wpx * h / w);
   return [
     new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 240, after: 120 },
-      children: [new ImageRun({ type: "png", data: buf, transformation: { width: wpx, height: hpx },
+      children: [new ImageRun({ type, data: buf, transformation: { width: wpx, height: hpx },
         altText: { title: label, description: title, name: label } })] }),
-    new Paragraph({ style: "FigureCaption", alignment: AlignmentType.CENTER, spacing: { after: 360 },
+    new Paragraph({ style: "FigureCaption", alignment: AlignmentType.CENTER, spacing: { after: credit ? 60 : 360 }, keepNext: !!credit,
       children: capRuns(label, title) }),
+    ...(credit ? [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 360, line: 240 },
+      style: "FigureCredit", children: runs(credit) })] : []),
   ];
 }
 function nextTableLabel(title) {

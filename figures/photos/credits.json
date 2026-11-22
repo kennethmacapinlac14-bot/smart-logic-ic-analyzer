@@ -1,0 +1,17 @@
+{
+  "display": {"files": ["ws7b.jpg"], "title": "Waveshare ESP32-S3-Touch-LCD-7B", "credit": "Photo: Waveshare Electronics, product image from the ESP32-S3-Touch-LCD-7B repository (github.com/waveshareteam/ESP32-S3-Touch-LCD-7B)."},
+  "pico2": {"files": ["pico2.jpg"], "title": "Raspberry Pi Pico 2", "credit": "Photo: Raspberry Pi Ltd, Raspberry Pi Documentation, CC BY-SA 4.0."},
+  "txs": {"files": ["txs_crop.png"], "title": "TXS0108E Level-Shifter Module", "credit": "Photo: cropped from the ESPHome documentation (canbus_mcp2515_txs0108e.png), released to the public domain."},
+  "mux": {"files": ["esp_cd74hc4067.jpg"], "title": "CD74HC4067 Multiplexer Module", "credit": "Photo: ESPHome documentation, CC BY-NC-SA 4.0."},
+  "ads": {"files": ["esp_ads1115-full.jpg"], "title": "ADS1115 ADC Module", "credit": "Photo: ESPHome documentation, CC BY-NC-SA 4.0."},
+  "ina": {"files": ["esp_ina219-full.jpg"], "title": "INA219 Current-Sensor Module", "credit": "Photo: ESPHome documentation, CC BY-NC-SA 4.0."},
+  "tps": {"files": ["thesis_tps.jpg"], "title": "SOT-23 Package of the TPS2553 Switch", "credit": "Photo: Leapfrog, Wikimedia Commons (File:SOT23.jpg), public domain. The TPS2553 uses the six-lead version of this package."},
+  "hct595": {"files": ["thesis_hct595.jpg"], "title": "74HCT595 Shift Register (16-Pin DIP)", "credit": "Photo: oomlout, derivative by Bomazi, Wikimedia Commons (File:74HC595 DIP cropped.jpg), CC BY-SA 2.0. The 74HC595 shown shares the package and pinout of the 74HCT595."},
+  "zif": {"files": ["thesis_zif.jpg"], "title": "ZIF Test Socket", "credit": "Photo: SparkFun Electronics, Wikimedia Commons (File:ZIF Socket 28-Pin 0.3\" (20570109645).jpg), CC BY 2.0. The analyzer uses the 16-pin version."},
+  "ups": {"files": ["thesis_ups_module.jpg"], "title": "Waveshare UPS Module 3S", "credit": "Photo: Waveshare Electronics, UPS Module 3S product page (waveshare.com)."},
+  "cell": {"files": ["thesis_cell.jpg"], "title": "18650 Lithium-Ion Cells", "credit": "Photo: Lead holder, Wikimedia Commons (File:LiIon-18650-match.jpg), CC BY-SA 3.0."},
+  "passives": {"files": ["thesis_resistor.jpg", "thesis_caps.jpg", "thesis_diode.jpg"], "title": "Passive Components and Schottky Diodes", "credit": "Photos, left to right: Afrank99 (File:3 Resistors.jpg), CC BY-SA 2.5; Elcap (File:Electrolytic capacitors-P1090328.JPG), CC0; Steffen Maisch (File:Schottky.jpg), public domain; all via Wikimedia Commons."},
+  "sd": {"files": ["thesis_sd.jpg"], "title": "microSD Cards", "credit": "Photo: Afrank99, Wikimedia Commons (File:MicroSD cards 2GB 4GB 8GB.jpg), CC BY-SA 3.0."},
+  "nano": {"files": ["nano.jpg"], "title": "Arduino Nano", "credit": "Photo: Arduino, Arduino Documentation, CC BY-SA 4.0."},
+  "hc4066": {"files": ["thesis_hc4066.jpg"], "title": "SN74HC4066N Quad Analog Switch", "credit": "Photo: Retired electrician, Wikimedia Commons (File:SN74HC4066 (TI) 01.jpg), CC0."}
+}

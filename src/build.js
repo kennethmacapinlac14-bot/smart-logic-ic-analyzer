@@ -88,6 +88,8 @@ const doc = new Document({
         run: { font: FONT, size: 24, bold: true, color: "000000" }, paragraph: { spacing: { before: 240, after: 120 }, keepNext: true, outlineLevel: 2 } },
       tocStyle("TOC1", 0), tocStyle("TOC2", 360), tocStyle("TOC3", 720),
       capStyle("FigureCaption"), capStyle("TableCaption"), capStyle("FormulaCaption"),
+      { id: "FigureCredit", name: "Figure Credit", basedOn: "Normal", next: "Normal", run: { font: FONT, size: 18, italics: true },
+        paragraph: { alignment: AlignmentType.CENTER, spacing: { line: 240 } } },
       { id: "RefEntry", name: "Reference Entry", basedOn: "Normal", run: { font: "Aptos", size: 22 },
         paragraph: { indent: { left: 720, hanging: 720 }, spacing: { after: 160, line: 264 } } },
     ],

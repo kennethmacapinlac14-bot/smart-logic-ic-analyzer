@@ -20,7 +20,7 @@ const add = (cls, st, html = "") => { const e = document.createElement("div"); e
 // axis
 add("tick", { left: "120px", top: y0 + "px", width: "3px", height: (bot - y0) + "px" });
 for (let v = 0; v <= 5; v++) { add("tick", { left: "108px", top: px(v) - 1 + "px", width: "15px" }); add("axl", { left: "100px", top: px(v) + "px" }, v + "V"); }
-add("note", { left: "30px", top: "12px", fontWeight: 700, color: "var(--ink)" }, "Voltage (VCC = 5V; HC limits at VCC = 4.5V)");
+add("note", { left: "30px", top: "12px", fontWeight: 700, color: "var(--ink)" }, "Voltage");
 const fams = [
   ["74LS (TTL)", 200, { VOL: 0.5, VIL: 0.8, VIH: 2.0, VOHmin: 2.7, VOHtyp: 3.4 }],
   ["74HC (CMOS)", 700, { VOL: 0.26, VIL: 1.35, VIH: 3.15, VOHmin: 3.98, VOHtyp: 4.3 }],
@@ -37,6 +37,6 @@ for (const [name, x, v] of fams) {
     add("mkl", { left: x + w + 70 + "px", top: px(val) + "px" }, `${k} ${val.toFixed(2)}V`);
   }
 }
-add("note", { left: "200px", top: "645px" }, "Solid marks: output levels the driver guarantees. Dashed marks: input thresholds the receiver needs.");
+add("legend", { left: "200px", top: "638px" }, '<span><i style="width:44px;border-top:3px solid #111"></i>output level</span><span><i style="width:44px;border-top:3px dashed #111"></i>input threshold</span>');
 FIG.render();
 </script></body></html>

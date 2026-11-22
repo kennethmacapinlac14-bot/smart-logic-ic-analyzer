@@ -27,5 +27,5 @@ f.wire({ from: "p:b", to: [368, 520], toSide: "t", noarrow: true, thick: true })
   f.node({ id, x, y: 590, w: 200, h: 70, color: "paper", t })
    .wire({ from: [x + 100, 520], fromSide: "b", to: id + ":t", dots: [[x + 100, 520]] });
 });
-f.text({ x: 40, y: 640, html: "USB-C on the 7B board can also feed +5V<br>for bench demonstrations." }).render();
+f.render();
 </script></body></html>

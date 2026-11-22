@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Software Components of the System</title>
+<link rel="stylesheet" href="../kit/theme.css"><script src="../kit/fig.js"></script>
+<style>
+.row { display:flex; align-items:center; gap:12px; width:100%; padding:0 12px; text-align:left; }
+.badge { flex:0 0 auto; width:92px; height:56px; background:#fff; border:2px solid var(--ink); border-radius:8px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.badge img { max-width:82px; max-height:44px; }
+.badge.clip { align-items:flex-start; }
+.badge.clip img { max-height:none; width:82px; margin-top:9px; }
+.badge.none { font: 800 22px 'Space Grotesk', Inter; }
+.row .t { font-weight:700; font-size:18px; } .row .s { font-size:15px; margin-top:2px; }
+</style></head>
+<body><div id="fig"></div>
+<script>
+const L = (img, t, s, cls = "") => `<div class="row"><div class="badge ${cls}">${img ? `<img src="../logos/${img}" alt="">` : img === null ? "" : ""}</div><div><div class="t">${t}</div><div class="s">${s}</div></div></div>`;
+const N = (sym, t, s) => `<div class="row"><div class="badge none">${sym}</div><div><div class="t">${t}</div><div class="s">${s}</div></div></div>`;
+const col = (f, x, title, chip, items, color) => {
+  f.panel({ x, y: 60, w: 360, h: 470, title, chip });
+  items.forEach((html, i) => f.node({ id: title.slice(0, 3) + i, x: x + 20, y: 110 + i * 102, w: 320, h: 82, color, html }));
+};
+const f = FIG.init(1220, 720);
+col(f, 20, "Pico 2 firmware", "mint", [
+  L("picosdk_mark.svg", "Pico SDK", "C/C++"), N("PIO", "PIO programs", "vector drive and capture"),
+  N("I²C", "Device drivers", "ADS1115, INA219, 74HCT595"), N("TX/RX", "UART framing", "commands and results")], "mint");
+col(f, 430, "Display firmware", "blue", [
+  L("espidf.svg", "ESP-IDF", "C framework"), L("lvgl.svg", "LVGL", "touchscreen UI"),
+  L("emlearn.svg", "emlearn model", "random forest in C"), N("{ }", "chips.json and logs", "library, guide, microSD")], "blue");
+col(f, 840, "Laptop tools", "violet", [
+  L("python.svg", "Python", "collection script, pySerial"), L("sklearn.png", "scikit-learn", "training and validation"),
+  L("emlearn.svg", "emlearn", "export to C"), L("arduino.png", "Arduino sketch", "training rig switches")], "violet");
+f.node({ id: "relay", x: 450, y: 600, w: 320, h: 82, color: "orange", html: N("API", "Relay server", "keeps the API key") })
+ .node({ id: "llm", x: 860, y: 600, w: 320, h: 82, color: "pink", html: N("LLM", "Hosted LLM API", "answers fault questions") })
+ .wire({ from: "Pic3:r", to: "Dis3:l", both: true, label: "UART", at: [395, 445] })
+ .wire({ from: "Lap2:l", to: "Dis2:r", label: "model.c", at: [805, 345] })
+ .wire({ from: "Dis3:b", to: "relay:t", both: true, label: "HTTPS over Wi-Fi", at: [610, 560] })
+ .wire({ from: "relay:r", to: "llm:l", both: true })
+ .render();
+</script></body></html>
