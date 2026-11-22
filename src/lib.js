@@ -114,8 +114,8 @@ function h3(text) {
     children: [new TextRun({ text, font: FONT, bold: true, size: 24 })] });
 }
 // credit: small italic source line placed under a table taken from a source
-function credit(str) {
-  return new Paragraph({ style: "FigureCredit", alignment: AlignmentType.CENTER, spacing: { before: 0, after: 300, line: 240 }, children: runs(str) });
+function credit(str, keep) {
+  return new Paragraph({ style: "FigureCredit", alignment: AlignmentType.CENTER, spacing: { before: 0, after: 300, line: 240 }, keepNext: !!keep, children: runs(str) });
 }
 // h4: run-in source heading inside Chapter 2 (bold italic, not in the table of contents)
 function h4(text) {
@@ -160,7 +160,7 @@ function capRuns(label, title, italicTitle = false) {
   return [new TextRun({ text: `${label}: `, bold: true, italics: true, font: FONT, size: 24 }),
     ...runs(title, { italics: italicTitle, size: 24 })];
 }
-function figure(file, widthIn, title, credit) {
+function figure(file, widthIn, title, credit, o = {}) {
   S.fig++;
   const label = `Figure ${S.chapter}.${S.fig}`;
   S.figs.push({ label, title });
@@ -171,9 +171,9 @@ function figure(file, widthIn, title, credit) {
     new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 240, after: 120 },
       children: [new ImageRun({ type, data: buf, transformation: { width: wpx, height: hpx },
         altText: { title: label, description: title, name: label } })] }),
-    new Paragraph({ style: "FigureCaption", alignment: AlignmentType.CENTER, spacing: { after: credit ? 60 : 360 }, keepNext: !!credit,
+    new Paragraph({ style: "FigureCaption", alignment: AlignmentType.CENTER, spacing: { after: credit ? 60 : 360 }, keepNext: !!credit || !!o.keepAfter,
       children: capRuns(label, title) }),
-    ...(credit ? [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 360, line: 240 },
+    ...(credit ? [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 360, line: 240 }, keepNext: !!o.keepAfter,
       style: "FigureCredit", children: runs(credit) })] : []),
   ];
 }
@@ -207,13 +207,13 @@ function table(title, headers, rows, widths, o = {}) {
   const trs = [new TableRow({ tableHeader: true, cantSplit: true, children: headers.map((h, i) => cell(h, i, true)) })];
   rows.forEach((r, ri) => {
     const bold = r.__bold;
-    const keep = nRows <= 14 || ri === nRows - 1;
+    const keep = nRows <= 14 || ri === nRows - 1 || !!o.keepAfter;
     trs.push(new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, i, false, { bold, keep })) }));
   });
   return [
     new Paragraph({ spacing: { before: 120, after: 0 }, keepNext: true, children: [] }),
     new Table({ width: { size: total, type: WidthType.DXA }, columnWidths: widths, alignment: AlignmentType.CENTER, rows: trs }),
-    new Paragraph({ style: "TableCaption", alignment: AlignmentType.CENTER, spacing: { before: 160, after: 360 },
+    new Paragraph({ style: "TableCaption", alignment: AlignmentType.CENTER, spacing: { before: 160, after: o.keepAfter ? 120 : 360 }, keepNext: !!o.keepAfter,
       children: capRuns(label, title) }),
   ];
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.1 (2026-11-23)
+- From Ken's highlights: removed the interface-style sources (Darmawan, Sheikh, WCAG 2.2) from Chapter 2; they stay cited in 3.5.6 for the screen and figure style.
+- ISO/IEC 25010: compatibility, security, maintainability, and flexibility no longer evaluated; their test cases removed. Chapter 2 table now marks which characteristics are applied.
+- Solution matrix: touchscreen column removed (seven features).
+- Each Chapter 2 source now shows its figure or table first, kept on the same page as its discussion where it fits.
+- Consistency pass: datasheet and pass-or-fail wording unified.
+
 ## v3 (2026-11-23)
 - Chapter 2 rewritten: each source has its own discussion of content and relevance, with a figure or table taken from it (open-access figures reprinted under their licenses, patent drawings reproduced; paywalled sources shown as tables of their reported data).
 - Literature limited to 2021 or later and patents to 2016 or later; older references replaced in Chapters 1 and 3. Datasheets, standards, and software documentation are treated as current technical references.
