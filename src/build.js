@@ -42,7 +42,7 @@ const titlePage = [
   new Table({ width: { size: 9360, type: WidthType.DXA }, columnWidths: [3600, 2160, 3600],
     borders: { top: NB, bottom: NB, left: NB, right: NB, insideHorizontal: NB, insideVertical: NB },
     rows: [new TableRow({ children: [sigCell("Emmanuel A. Antonio", "Advisee"), gapCell(), sigCell("Kenneth J. Macapinlac", "Advisee")] })] }),
-  tp("Electronics Engineering \u2013 Year 2", { before: 1600 }),
+  tp("Electronics Engineering \u2013 Year 4", { before: 1600 }),
   tp("A Thesis Proposal Submitted to the School of Electrical, Electronics and Computer Engineering", { before: 120 }),
   tp("In Partial Fulfillment of the Requirements of the Degree Bachelor of Science in Electronics Engineering", { before: 120 }),
   tp("Mapua University", { before: 960 }),
