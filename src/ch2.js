@@ -239,7 +239,7 @@ function ch2() {
     p("Cruz and Quazi patented a method of fault injection testing in which the fault nodes of a hardware design are grouped by their effect on a failure mode, faults are injected in simulation according to the grouped list, and the results are stored and analyzed (Figure {F:Fault Injection Testing Method of U.S. Patent 11,567,126 B2}) [@pat_imagination]. Grouping lets a campaign cover every failure mode with fewer tests."),
     p("This patent supports planned fault injection as a recognized way to produce known faults and record the response. The training rig of this study injects faults in hardware rather than in simulation, and it plans its runs in the same way: each fault type and pin is covered a set number of times."),
 
-    h3("C. Machine Learning and Language Models in Device Testing"),
+    h3("D. Machine Learning and Language Models in Device Testing"),
     h4("U.S. Patent 12,248,859 B2 (Carnegie Mellon University, 2025): IC defect diagnosis using machine learning"),
     ...figure(F + "src_pat_US12248859.png", 3.6, "Fault Types of U.S. Patent 12,248,859 B2", PAT("pat_cmu", "U.S. Patent 12,248,859 B2"), { keepAfter: true }),
     p("Blanton and Mittal patented a three-phase method that diagnoses multiple defects in an integrated circuit. Failing outputs are traced to candidate defect locations, each candidate is assigned a fault type, STUCK, BRIDGE, OPEN, or CELL (Figure {F:Fault Types of U.S. Patent 12,248,859 B2}), and a separate machine learning model for each fault type estimates whether the candidate is correct [@pat_cmu]."),
@@ -299,7 +299,7 @@ function ch2() {
        ["US 12,248,859 B2 [@pat_cmu]", N, N, Y, N, Y, N, N],
        ["US 2019/0304849 A1 [@pat_cheong]", N, N, N, N, Y, N, N],
        ["US 2025/0307095 A1 [@pat_llmtest]", N, N, N, N, N, Y, N],
-       ["**This study**", Y, Y, Y, Y, Y, Y, Y]],
+       ["**Smart Logic IC Analyzer (this study)**", Y, Y, Y, Y, Y, Y, Y]],
       [2440, 980, 980, 980, 980, 980, 980, 1040], { align: [L, Cn, Cn, Cn, Cn, Cn, Cn, Cn], size: 18 }),
     p("Every reviewed work covers at most two of the seven features, and none combines fault typing with an explanation for the user. The proposed analyzer is the only entry that covers all seven."),
   ];

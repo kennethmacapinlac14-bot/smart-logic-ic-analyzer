@@ -15,7 +15,7 @@ def find_title(t):
 body_start=None
 for i in range(n):
     if first_line(i).startswith('CHAPTER 1'): body_start=i; break
-pages['front:toc']=1
+pages['front:toc']=find_title('TABLE OF CONTENTS')
 for k,t in [('front:lof','LIST OF FIGURES'),('front:lot','LIST OF TABLES'),('front:lofm','LIST OF FORMULAS')]:
     pages[k]=find_title(t)
 chap=0

@@ -2,7 +2,7 @@
 const fs = require("fs");
 const d = require("docx");
 const { Document, Packer, Paragraph, TextRun, AlignmentType, Footer, PageNumber, TableOfContents, StyleLevel,
-  LevelFormat, TabStopType, LeaderType, HeadingLevel } = d;
+  LevelFormat, TabStopType, LeaderType, HeadingLevel, Table, TableRow, TableCell, WidthType, BorderStyle } = d;
 const lib = require("./lib");
 const { S, REFMAP, runs, FONT } = lib;
 const { ch1 } = require("./ch1");
@@ -14,6 +14,40 @@ const out = process.argv[2] || "out.docx";
 const pages = process.argv[3] && fs.existsSync(process.argv[3]) ? JSON.parse(fs.readFileSync(process.argv[3])) : {};
 
 const REFS = require("./refs");
+
+// ---- title page, laid out like the department's sample
+const TITLE = "A Smart Logic IC Analyzer with Pin-Level Defect Mapping and Machine Learning Fault Classification for 74-Series Logic ICs";
+const tp = (text, o = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: o.before || 0, after: o.after || 0, line: 276 },
+  pageBreakBefore: o.pageBreakBefore, children: [new TextRun({ text, font: FONT, size: o.size || 24, bold: !!o.bold })] });
+const NB = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+const LINE = { style: BorderStyle.SINGLE, size: 6, color: "000000" };
+const sigCell = (name, role) => new TableCell({ width: { size: 3600, type: WidthType.DXA },
+  borders: { top: NB, bottom: NB, left: NB, right: NB },
+  children: [new Paragraph({ alignment: AlignmentType.CENTER, border: { top: LINE }, spacing: { before: 0, after: 0 },
+      children: [new TextRun({ text: name, font: FONT, size: 24 })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: role, font: FONT, size: 24, bold: true })] })] });
+const gapCell = () => new TableCell({ width: { size: 2160, type: WidthType.DXA }, borders: { top: NB, bottom: NB, left: NB, right: NB }, children: [new Paragraph("")] });
+const titlePage = [
+  tp(TITLE, { bold: true, size: 32, after: 0 }),
+  tp("by:", { before: 2400 }),
+  tp("Emmanuel A. Antonio", { bold: true, before: 120 }),
+  tp("Kenneth J. Macapinlac", { bold: true, before: 120 }),
+  new Table({ alignment: AlignmentType.CENTER, width: { size: 3600, type: WidthType.DXA }, columnWidths: [3600],
+    borders: { top: NB, bottom: NB, left: NB, right: NB, insideHorizontal: NB, insideVertical: NB },
+    rows: [new TableRow({ children: [new TableCell({ width: { size: 3600, type: WidthType.DXA }, borders: { top: NB, bottom: NB, left: NB, right: NB },
+      children: [new Paragraph({ spacing: { before: 1200 }, children: [] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, border: { top: LINE }, children: [new TextRun({ text: "Engr. Febus Reidj G. Cruz", font: FONT, size: 24 })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Thesis Adviser", font: FONT, size: 24, bold: true })] })] })] })] }),
+  new Paragraph({ spacing: { before: 480 }, children: [] }),
+  new Table({ width: { size: 9360, type: WidthType.DXA }, columnWidths: [3600, 2160, 3600],
+    borders: { top: NB, bottom: NB, left: NB, right: NB, insideHorizontal: NB, insideVertical: NB },
+    rows: [new TableRow({ children: [sigCell("Emmanuel A. Antonio", "Advisee"), gapCell(), sigCell("Kenneth J. Macapinlac", "Advisee")] })] }),
+  tp("Electronics Engineering \u2013 Year 2", { before: 1600 }),
+  tp("A Thesis Proposal Submitted to the School of Electrical, Electronics and Computer Engineering", { before: 120 }),
+  tp("In Partial Fulfillment of the Requirements of the Degree Bachelor of Science in Electronics Engineering", { before: 120 }),
+  tp("Mapua University", { before: 960 }),
+  tp("December 2026", { before: 120 }),
+];
 
 // ---- pass 1 numbers every table, figure, and formula so the text can cite them by title
 const content = () => [...ch1(), ...ch2(), ...ch3()];
@@ -47,10 +81,11 @@ function entry(style, text, key) {
   return new Paragraph({ style, tabStops: tabs, children: [new TextRun({ text, font: "Aptos", size: 22 }), new TextRun({ text: `\t${pg}`, font: "Aptos", size: 22 })] });
 }
 function listTitle(t) {
-  return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 360 }, pageBreakBefore: t !== "TABLE OF CONTENTS",
+  return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 360 }, pageBreakBefore: true,
     children: [new TextRun({ text: t, font: FONT, bold: true, size: 24 })] });
 }
 const front = [
+  ...titlePage,
   listTitle("TABLE OF CONTENTS"),
   new TableOfContents("Table of Contents", { hyperlink: true, headingStyleRange: "1-3", beginDirty: false,
     contentChildren: [
@@ -75,7 +110,7 @@ const capStyle = id => ({ id, name: id.replace(/([A-Z])/g, " $1").trim(), basedO
 
 const doc = new Document({
   creator: "Kenneth J. Macapinlac",
-  title: "Smart Logic IC Analyzer with Pin-Level Defect Mapping and Integrated Encyclopedia",
+  title: TITLE,
   features: { updateFields: false },
   styles: {
     default: { document: { run: { font: FONT, size: 24 } } },
@@ -102,8 +137,8 @@ const doc = new Document({
       { level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 360, hanging: 360 } } } }] },
   ] },
   sections: [{
-    properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 }, pageNumbers: { start: 1 } } },
-    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
+    properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 }, pageNumbers: { start: 1 } }, titlePage: true },
+    footers: { first: new Footer({ children: [new Paragraph("")] }), default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
       children: [new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 24 })] })] }) },
     children: [...front, ...body, ...refs, ...apps],
   }],
